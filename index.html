@@ -88,6 +88,10 @@
   .card-img{width:100%;height:200px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:4rem;overflow:hidden;padding:8px;position:relative}
   .card-img img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;transition:transform .25s}
   .card-img img:hover{transform:scale(1.03)}
+  .multi-img-badge{position:absolute;bottom:8px;right:8px;background:rgba(26,26,26,0.75);color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:12px;pointer-events:none}
+  .img-zoom-thumbs{position:absolute;bottom:48px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:402}
+  .img-zoom-thumb{width:52px;height:52px;border-radius:8px;border:2px solid rgba(255,255,255,0.35);background:#fff;padding:3px;cursor:pointer;object-fit:contain;transition:border-color .2s,transform .15s}
+  .img-zoom-thumb.active{border-color:var(--red);transform:scale(1.06)}
   
   .card-body{padding:1rem;display:flex;flex-direction:column;flex:1}
   .card-meta{flex:1}
@@ -223,7 +227,7 @@
 <div class="hero">
   <div class="hero-tag">Directo desde Japón</div>
   <h1>Jany <span>Tokyo</span><br>Traveller</h1>
-  <p>Figuras · CDs · Blu-Ray/DVD · Libros/Novelas · Mangas · Merch · Vinilos</p>
+  <p>Figuras · NieR:Automata · Zenless Zone Z. · ONE PIECE · NIKKE · Cartas/TCG · UNO · CDs · Blu-Ray/DVD · Libros · Merch · Vinilos</p>
 </div>
 
 <div class="carousel" id="carousel">
@@ -248,6 +252,11 @@
       <button class="filter-btn" data-key="ado" onclick="showCategory('ado')">Ado</button>
       <button class="filter-btn" data-key="umamusume" onclick="showCategory('umamusume')">Uma Musume</button>
       <button class="filter-btn" data-key="nier" onclick="showCategory('nier')">NieR:Automata</button>
+      <button class="filter-btn" data-key="zzz" onclick="showCategory('zzz')">Zenless Zone Z.</button>
+      <button class="filter-btn" data-key="nikke" onclick="showCategory('nikke')">NIKKE</button>
+      <button class="filter-btn" data-key="onepiece" onclick="showCategory('onepiece')">ONE PIECE</button>
+      <button class="filter-btn" data-key="uno" onclick="showCategory('uno')">UNO</button>
+      <button class="filter-btn" data-key="cartas" onclick="showCategory('cartas')">Cartas</button>
       <button class="filter-btn" data-key="cd" onclick="showCategory('cd')">CDs</button>
       <button class="filter-btn" data-key="bluray" onclick="showCategory('bluray')">Blu-Ray / DVD</button>
       <button class="filter-btn" data-key="libros" onclick="showCategory('libros')">Libros / Novelas</button>
@@ -261,6 +270,78 @@
 </div>
 
 <div id="sections-container">
+
+  <div class="section-row" id="sec-nier">
+    <div class="section-row-header">
+      <div class="section-row-title">NieR:Automata</div>
+      <button class="view-all-btn" onclick="showCategory('nier')">Ver todos →</button>
+    </div>
+    <div class="row-wrapper">
+      <button class="row-arrow prev" onclick="scrollRow('row-nier',-1)">‹</button>
+      <div class="row-track" id="row-nier"></div>
+      <button class="row-arrow next" onclick="scrollRow('row-nier',1)">›</button>
+    </div>
+  </div>
+
+  <div class="section-row" id="sec-zzz">
+    <div class="section-row-header">
+      <div class="section-row-title">Zenless Zone Z.</div>
+      <button class="view-all-btn" onclick="showCategory('zzz')">Ver todos →</button>
+    </div>
+    <div class="row-wrapper">
+      <button class="row-arrow prev" onclick="scrollRow('row-zzz',-1)">‹</button>
+      <div class="row-track" id="row-zzz"></div>
+      <button class="row-arrow next" onclick="scrollRow('row-zzz',1)">›</button>
+    </div>
+  </div>
+
+  <div class="section-row" id="sec-onepiece">
+    <div class="section-row-header">
+      <div class="section-row-title">ONE PIECE</div>
+      <button class="view-all-btn" onclick="showCategory('onepiece')">Ver todos →</button>
+    </div>
+    <div class="row-wrapper">
+      <button class="row-arrow prev" onclick="scrollRow('row-onepiece',-1)">‹</button>
+      <div class="row-track" id="row-onepiece"></div>
+      <button class="row-arrow next" onclick="scrollRow('row-onepiece',1)">›</button>
+    </div>
+  </div>
+
+  <div class="section-row" id="sec-cartas">
+    <div class="section-row-header">
+      <div class="section-row-title">Cartas</div>
+      <button class="view-all-btn" onclick="showCategory('cartas')">Ver todas →</button>
+    </div>
+    <div class="row-wrapper">
+      <button class="row-arrow prev" onclick="scrollRow('row-cartas',-1)">‹</button>
+      <div class="row-track" id="row-cartas"></div>
+      <button class="row-arrow next" onclick="scrollRow('row-cartas',1)">›</button>
+    </div>
+  </div>
+
+  <div class="section-row" id="sec-uno">
+    <div class="section-row-header">
+      <div class="section-row-title">UNO</div>
+      <button class="view-all-btn" onclick="showCategory('uno')">Ver todos →</button>
+    </div>
+    <div class="row-wrapper">
+      <button class="row-arrow prev" onclick="scrollRow('row-uno',-1)">‹</button>
+      <div class="row-track" id="row-uno"></div>
+      <button class="row-arrow next" onclick="scrollRow('row-uno',1)">›</button>
+    </div>
+  </div>
+
+  <div class="section-row" id="sec-nikke">
+    <div class="section-row-header">
+      <div class="section-row-title">Goddess of Victory: NIKKE</div>
+      <button class="view-all-btn" onclick="showCategory('nikke')">Ver todos →</button>
+    </div>
+    <div class="row-wrapper">
+      <button class="row-arrow prev" onclick="scrollRow('row-nikke',-1)">‹</button>
+      <div class="row-track" id="row-nikke"></div>
+      <button class="row-arrow next" onclick="scrollRow('row-nikke',1)">›</button>
+    </div>
+  </div>
 
   <div class="section-row" id="sec-cd">
     <div class="section-row-header">
@@ -434,7 +515,8 @@
 
 <div class="img-zoom-overlay" id="img-zoom-overlay">
   <button class="img-zoom-close" onclick="closeImageZoom()" aria-label="Cerrar zoom">✕</button>
-  <img id="img-zoom-img" src="" alt="Vista ampliada del producto">
+  <img id="img-zoom-img" src="" referrerpolicy="no-referrer" alt="Vista ampliada del producto">
+  <div class="img-zoom-thumbs" id="img-zoom-thumbs" style="display:none"></div>
   <div class="img-zoom-hint">Pellizca o gira la rueda para hacer zoom · Doble toque para acercar</div>
 </div>
 
@@ -506,11 +588,11 @@ const P = [
   {id:44,name:'Fat Company Uma Musume — Eishin Flash Victory Pose Ver. (Escala 1/7)',cat:'Uma Musume',price:'$3,595.14',img:'https://i.imgur.com/W7qVFdW.jpeg',tags:['uma musume','pretty derby','fat company','eishin flash'],desc:'Plástico pintado escala 1/7. Base incluida. Altura aprox. 250mm.',versions:[]},
   {id:45,name:'Max Factory Uma Musume — Narita Top Road (Escala 1/7)',cat:'Uma Musume',price:'$3,174.40',img:'https://i.imgur.com/9KDoGM5.jpeg',tags:['uma musume','pretty derby','max factory','narita top road'],desc:'Figura de plástico pre-pintada escala 1/7.',versions:[]},
   {id:46,name:'Phat Company Uma Musume — Danz Frame (Escala 1/7)',cat:'Uma Musume',price:'$3,425.18',img:'https://i.imgur.com/82V6uFw.jpeg',tags:['uma musume','pretty derby','phat company','danz frame'],desc:'Figura de plástico pintada a escala 1/7.',versions:[]},
-  {id:47,name:'Uma Musume BoC\'z — Vivlos como figura Lil♡V',cat:'Uma Musume',price:'$338.60',img:'https://i.imgur.com/XCg4lT4.jpeg',tags:['uma musume','pretty derby','bocz','vivlos'],desc:'Figura Uma Musume Pretty Derby BoC\'z.',versions:[]},
+  {id:47,name:'Uma Musume BoC’z — Vivlos como figura Lil♡V',cat:'Uma Musume',price:'$338.60',img:'https://i.imgur.com/XCg4lT4.jpeg',tags:['uma musume','pretty derby','bocz','vivlos'],desc:'Figura Uma Musume Pretty Derby BoC’z.',versions:[]},
   {id:48,name:'PalVerse Uma Musume Pretty Derby Vol.1 — 6-Pack BOX',cat:'Uma Musume',price:'$939.09',img:'https://i.imgur.com/51haAFV.jpeg',tags:['uma musume','pretty derby','palverse','box'],desc:'Pack de 6 figuras PalVerse Vol.1.',versions:[]},
   {id:49,name:'Fat Company Uma Musume — Admire Vega (Escala 1/7) Reedición',cat:'Uma Musume',price:'$3,441.98',img:'https://i.imgur.com/bcYQMv6.jpeg',tags:['uma musume','pretty derby','fat company','admire vega'],desc:'Plástico pintado escala 1/7. Base incluida. Altura aprox. 260mm. Reedición.',versions:[]},
   {id:50,name:'Uma Musume — Figura de prueba Gentildonna (Trio Pretty Derby)',cat:'Uma Musume',price:'$581.97',img:'https://i.imgur.com/3VaTlRc.jpeg',tags:['uma musume','pretty derby','gentildonna','trio'],desc:'Figura de prueba del trío Pretty Derby.',versions:[]},
-  {id:51,name:'Uma Musume BoC\'z — Vilshina como la Reina V',cat:'Uma Musume',price:'$345.22',img:'https://i.imgur.com/056YdvM.jpeg',tags:['uma musume','pretty derby','bocz','vilshina'],desc:'Figura Uma Musume Pretty Derby BoC\'z.',versions:[]},
+  {id:51,name:'Uma Musume BoC’z — Vilshina como la Reina V',cat:'Uma Musume',price:'$345.22',img:'https://i.imgur.com/056YdvM.jpeg',tags:['uma musume','pretty derby','bocz','vilshina'],desc:'Figura Uma Musume Pretty Derby BoC’z.',versions:[]},
   {id:52,name:'Fat Company Uma Musume — Gran Alegria (Escala 1/7)',cat:'Uma Musume',price:'$3,534.70',img:'https://i.imgur.com/JGkxrTT.jpeg',tags:['uma musume','pretty derby','fat company','gran alegria'],desc:'Plástico pintado escala 1/7. Base incluida. Altura aprox. 260mm.',versions:[]},
   {id:53,name:'Fat Company Uma Musume — Fusaichi Pandora (Escala 1/7)',cat:'Uma Musume',price:'$3,559.17',img:'https://i.imgur.com/xQ0efKX.jpeg',tags:['uma musume','pretty derby','fat company','fusaichi pandora'],desc:'Plástico pintado escala 1/7. Base incluida. Altura aprox. 260mm.',versions:[]},
   {id:54,name:'Uma Musume X Tellar — Satono Diamond -STARTING FUTURE-',cat:'Uma Musume',price:'$283.45',img:'https://i.imgur.com/KFXnU4e.jpeg',tags:['uma musume','pretty derby','satono diamond','tellar'],desc:'Figura Uma Musume x Tellar.',versions:[]},
@@ -524,7 +606,7 @@ const P = [
   {id:62,name:'Uma Musume Trio-Try-iT — Aston Machan (Ropa Informal, Aprox. 21 cm)',cat:'Uma Musume',price:'$393.50',img:'https://i.imgur.com/PPD3tJL.jpeg',tags:['uma musume','pretty derby','trio try it','aston machan'],desc:'Figura aprox. 21cm, ropa informal.',versions:[]},
   {id:63,name:'Figura Banpresto Uma Musume — Kitasan Negro',cat:'Uma Musume',price:'$403.41',img:'https://i.imgur.com/YKDkbS1.jpeg',tags:['uma musume','pretty derby','banpresto','kitasan negro'],desc:'Figura Banpresto Uma Musume Pretty Derby.',versions:[]},
   {id:64,name:'Ichiban Kuji Uma Musume Vol.12 — Machikane Tanhoizer Turbulencia Azul (B Prize)',cat:'Uma Musume',price:'$1,166.59',img:'https://i.imgur.com/AonELkI.jpeg',tags:['uma musume','pretty derby','ichiban kuji','machikane tanhoizer'],desc:'Figura Ichiban Kuji Uma Musume Vol.12 B Prize.',versions:[]},
-  {id:65,name:'Uma Musume BoC\'z — Rice Shower como Oriza (Aprox. 18 cm)',cat:'Uma Musume',price:'$375.38',img:'https://i.imgur.com/JlkjJ8z.jpeg',tags:['uma musume','pretty derby','bocz','rice shower'],desc:'Figura aprox. 18cm.',versions:[]},
+  {id:65,name:'Uma Musume BoC’z — Rice Shower como Oriza (Aprox. 18 cm)',cat:'Uma Musume',price:'$375.38',img:'https://i.imgur.com/JlkjJ8z.jpeg',tags:['uma musume','pretty derby','bocz','rice shower'],desc:'Figura aprox. 18cm.',versions:[]},
   {id:66,name:'Uma Musume — Mihono Bourbon (Banpresto)',cat:'Uma Musume',price:'$315.85',img:'https://i.imgur.com/NU3ZRjn.jpeg',tags:['uma musume','pretty derby','banpresto','mihono bourbon'],desc:'Figura Banpresto Uma Musume Pretty Derby.',versions:[]},
   {id:67,name:'Uma Musume — Figura de prueba Trio Manhattan Cafe',cat:'Uma Musume',price:'$976.53',img:'https://i.imgur.com/baz2gc3.jpeg',tags:['uma musume','pretty derby','manhattan cafe','trio'],desc:'Figura de prueba Trio Uma Musume.',versions:[]},
   {id:68,name:'Figura Banpresto Uma Musume — Daiwa Scarlet',cat:'Uma Musume',price:'$560.81',img:'https://i.imgur.com/wx8LpJg.jpeg',tags:['uma musume','pretty derby','banpresto','daiwa scarlet'],desc:'Figura Banpresto Uma Musume Pretty Derby.',versions:[]},
@@ -535,30 +617,96 @@ const P = [
   {id:73,name:'Figura Banpresto Uma Musume — Karen Chan',cat:'Uma Musume',price:'$290.99',img:'https://i.imgur.com/LhubGYl.jpeg',tags:['uma musume','pretty derby','banpresto','karen chan'],desc:'Figura Banpresto Uma Musume Pretty Derby.',versions:[]},
   {id:74,name:'Good Smile Nendoroid Uma Musume — Manhattan Cafe (Reedición)',cat:'Uma Musume',price:'$887.51',img:'https://i.imgur.com/E8tvFwt.jpeg',tags:['uma musume','pretty derby','nendoroid','good smile','manhattan cafe'],desc:'Figura articulada Nendoroid, sin escala, aprox. 100mm. Reedición.',versions:[]},
 
-  // NieR:Automata (Figuras)
-  {id:75,name:'POP UP PARADE NieR:Automata Ver1.1a — 2B (YoRHa No.2 Tipo B)',cat:'NieR:Automata',price:'$1,197.94',img:'https://i.imgur.com/0PGUTTe.jpeg',tags:['nier','nier automata','pop up parade','2b','yorha'],desc:'Figura completa de plástico pintada sin escala.',versions:[]},
-  {id:76,name:'NieR:Automata Ver1.1a — 2B Noodle Stopper',cat:'NieR:Automata',price:'$402.09',img:'https://i.imgur.com/QKre2LP.jpeg',tags:['nier','nier automata','noodle stopper','2b'],desc:'Figura 2B del anime NieR:Automata Ver1.1a.',versions:[]},
-  {id:77,name:'NieR:Automata Ver1.1a — 2B Figura Premium Chokonose',cat:'NieR:Automata',price:'$375.64',img:'https://i.imgur.com/TsIdbXi.jpeg',tags:['nier','nier automata','chokonose','2b'],desc:'Figura premium Chokonose 2B.',versions:[]},
-  {id:78,name:'SH Figuarts NieR:Automata Ver1.1a — 9S (Aprox. 145mm)',cat:'NieR:Automata',price:'$787.00',img:'https://i.imgur.com/dvYNeKk.jpeg',tags:['nier','nier automata','sh figuarts','tamashii nations','9s'],desc:'Figura articulada PVC y ABS pintado, aprox. 145mm.',versions:[]},
-  {id:79,name:'NieR:Automata Plastic Model Kit — 2B (YoRHa No.2 Tipo B)',cat:'NieR:Automata',price:'$1,245.69',img:'https://i.imgur.com/1Qpj2um.jpeg',tags:['nier','nier automata','model kit','2b','yorha'],desc:'Kit de modelo plástico NieR:Automata 2B.',versions:[]},
-  {id:80,name:'POP UP PARADE NieR:Automata Ver1.1a — 9S (YoRHa No.9 Tipo S)',cat:'NieR:Automata',price:'$673.24',img:'https://i.imgur.com/JPkpjSY.jpeg',tags:['nier','nier automata','pop up parade','9s','yorha'],desc:'Figura completa de plástico pintada sin escala.',versions:[]},
-  {id:81,name:'NieR:Automata — A2 (YoRHa Tipo A N.°2) Edición DX',cat:'NieR:Automata',price:'$3,766.96',img:'https://i.imgur.com/qEoYstc.jpeg',tags:['nier','nier automata','a2','yorha','dx'],desc:'Figura completa A2 Edición DX.',versions:[]},
-  {id:82,name:'Nendoroid NieR:Automata — 2B (YoRHa No.2 Tipo B) Segunda Reedición',cat:'NieR:Automata',price:'$855.77',img:'https://i.imgur.com/MyiJd2j.jpeg',tags:['nier','nier automata','nendoroid','2b','yorha'],desc:'Figura articulada plástico pintada sin escala. Segunda reedición.',versions:[]},
-  {id:83,name:'Nendoroid NieR:Automata — A2 (YoRHa Tipo A N.°2) Reedición',cat:'NieR:Automata',price:'$687.79',img:'https://i.imgur.com/7lZSxZi.jpeg',tags:['nier','nier automata','nendoroid','a2','yorha'],desc:'Figura articulada plástico pintada sin escala. Reedición.',versions:[]},
-  {id:84,name:'Nendoroid NieR Replicant ver.1.22474487139 — Kaine',cat:'NieR:Automata',price:'$1,121.62',img:'https://i.imgur.com/aLVYWfl.jpeg',tags:['nier','nier replicant','nendoroid','kaine'],desc:'Figura articulada pintada ABS y PVC sin escala.',versions:[]},
-  {id:85,name:'NieR:Automata Ver1.1a — A2 Figura Premium Chokonose',cat:'NieR:Automata',price:'$634.88',img:'https://i.imgur.com/J203XxF.jpeg',tags:['nier','nier automata','chokonose','a2'],desc:'Figura premium Chokonose A2.',versions:[]},
-  {id:86,name:'Kotobukiya ARTFX J NieR:Automata Ver1.1a — 2B (Escala 1/8)',cat:'NieR:Automata',price:'$2,408.58',img:'https://i.imgur.com/CJXTryk.jpeg',tags:['nier','nier automata','artfx j','kotobukiya','2b'],desc:'Figura completa pintada de PVC, escala 1/8.',versions:[]},
-  {id:87,name:'FuRyu TENITOL NieR:Automata Ver1.1a — 9S (Aprox. 180mm)',cat:'NieR:Automata',price:'$833.02',img:'https://i.imgur.com/d3Gawgo.jpeg',tags:['nier','nier automata','tenitol','furyu','9s','yorha'],desc:'Figura completa pintada de PVC ATBC, sin escala, aprox. 180mm de altura.',versions:[]},
-  {id:88,name:'NieR:Automata — 2B (YoRHa No.2 Tipo B) Edición DX Figura Completa [Reedición]',cat:'NieR:Automata',price:'$3,211.44',img:'https://i.imgur.com/0T234UF.jpeg',tags:['nier','nier automata','2b','yorha','dx','reedicion'],desc:'Figura completa Edición DX, reedición.',versions:[]},
+  // NieR:Automata (Figuras a escala, Figma, Nendoroid, POP UP PARADE, Chokonose y FREEing)
+  {id:135,name:'Figma NieR:Automata Ver1.1a — 2B [YoRHa No.2 Tipo B] Figura Articulada',cat:'NieR:Automata',sub:'Figuras',price:'$2,100.00',img:'https://m.media-amazon.com/images/I/51C6X3MV0ZL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51C6X3MV0ZL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/61qf1D4mo6L._AC_.jpg'],tags:['nier','nier automata','figma','2b','yorha','articulada','figura'],desc:'Figura articulada de plástico prepintado sin escala Figma 2B [YoRHa No.2 Tipo B].',versions:[]},
+  {id:136,name:'POP UP PARADE NieR:Automata Ver1.1a — 2B [YoRHa No.2 Tipo B]',cat:'NieR:Automata',sub:'Figuras',price:'$1,305.36',img:'https://m.media-amazon.com/images/I/518kXF3Rv3L._AC_SL1100_.jpg',tags:['nier','nier automata','pop up parade','2b','yorha','figura'],desc:'Figura prepintada y acabada de plástico sin escala POP UP PARADE 2B.',versions:[]},
+  {id:137,name:'Muñeca Nendoroid Doll NieR:Automata — 2B [YoRHa Tipo 2B] Figura Articulada',cat:'NieR:Automata',sub:'Figuras',price:'$2,012.64',img:'https://m.media-amazon.com/images/I/51PH2e8s6lL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51PH2e8s6lL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/61HShhyS+-L._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/61rOUbUMVlL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/71dQZyRCw5L._AC_SL1100_.jpg'],tags:['nier','nier automata','nendoroid','muñeca','2b','yorha','figura'],desc:'Muñeca Nendoroid articulada de NieR:Automata 2B [YoRHa Tipo 2B].',versions:[]},
+  {id:138,name:'Anime TV NieR:Automata Ver1.1a — Tapón de Fideos (Noodle Stopper) Figura 2B',cat:'NieR:Automata',sub:'Figuras',price:'$588.00',img:'https://m.media-amazon.com/images/I/41NBSniBrpL._AC_.jpg',tags:['nier','nier automata','noodle stopper','tapon de fideos','2b','figura'],desc:'Figura 2B Noodle Stopper oficial del anime de TV NieR:Automata Ver1.1a.',versions:[]},
+  {id:139,name:'Anime TV NieR:Automata Ver1.1a — Chokonose Premium Figura 2B',cat:'NieR:Automata',sub:'Figuras',price:'$588.00',img:'https://m.media-amazon.com/images/I/51EFqw40ybL._AC_SL1443_.jpg',tags:['nier','nier automata','chokonose','2b','premium','figura'],desc:'Figura Chokonose Premium de 2B del anime de TV NieR:Automata Ver1.1a.',versions:[]},
+  {id:140,name:'Anime TV NieR:Automata Ver1.1a — Chokonose Premium Figura A2',cat:'NieR:Automata',sub:'Figuras',price:'$920.64',img:'https://m.media-amazon.com/images/I/41B04GChGBL._AC_SL1000_.jpg',tags:['nier','nier automata','chokonose','a2','premium','figura'],desc:'Figura Chokonose Premium de A2 del anime de TV NieR:Automata Ver1.1a.',versions:[]},
+  {id:141,name:'SEGA Anime TV NieR:Automata Ver1.1a — Chokonose Premium Figura 9S (Aprox. 10×15cm)',cat:'NieR:Automata',sub:'Figuras',price:'$1,260.00',img:'https://m.media-amazon.com/images/I/513Y-FX1OkL._AC_SL1023_.jpg',imgs:['https://m.media-amazon.com/images/I/513Y-FX1OkL._AC_SL1023_.jpg','https://m.media-amazon.com/images/I/61tEU+2Z4GL._AC_SL1000_.jpg'],tags:['nier','nier automata','sega','chokonose','9s','premium','figura'],desc:'Figura Chokonose Premium de 9S por SEGA, longitud total aprox. 10×15cm.',versions:[]},
+  {id:142,name:'Square Enix FORM-ISM — NieR:Automata 9S (Tipo YoRHa 9-S)',cat:'NieR:Automata',sub:'Figuras',price:'$797.83',img:'https://m.media-amazon.com/images/I/61--qEGMciL._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/61--qEGMciL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71zOwTf+g1L._AC_SL1500_.jpg'],tags:['nier','nier automata','formism','form-ism','9s','yorha','figura'],desc:'Figura serie Formismo (FORM-ISM) de 9S (tipo YoRHa 9-S).',versions:[]},
+  {id:143,name:'NieR:Automata — 2B (YoRHa No.2B Tipo) Versión 2.0 Figura Terminada',cat:'NieR:Automata',sub:'Figuras',price:'$4,488.29',img:'https://m.media-amazon.com/images/I/616nVEKCncL._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/616nVEKCncL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71wSCj0tUZL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/81AXeMZ5gOL._AC_SL1500_.jpg'],tags:['nier','nier automata','2b','yorha','version 2.0','figura'],desc:'Figura terminada de colección de 2B (YoRHa No.2B Tipo) Versión 2.0.',versions:[]},
+  {id:144,name:'Square Enix Nendoroid — NieR:Automata 2B [YoRHa No.2 Tipo B] (Reedición)',cat:'NieR:Automata',sub:'Figuras',price:'$1,176.00',img:'https://m.media-amazon.com/images/I/61U7AphIDuL._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/61U7AphIDuL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71cm96yJNxL._AC_SL1500_.jpg'],tags:['nier','nier automata','square enix','nendoroid','2b','yorha','reedicion','figura'],desc:'Reedición de figura articulada prepintada de plástico sin escala Nendoroid 2B por Square Enix.',versions:[]},
+  {id:145,name:'Square Enix Nendoroid — NieR:Automata 9S [YoRHa 9 S-Type] Figura Articulada',cat:'NieR:Automata',sub:'Figuras',price:'$949.20',img:'https://m.media-amazon.com/images/I/61MroxIuFpL._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/61MroxIuFpL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/51-ZzeMBS9L._AC_.jpg'],tags:['nier','nier automata','square enix','nendoroid','9s','yorha','figura'],desc:'Figura articulada de plástico prepintado sin escala Nendoroid 9S por Square Enix.',versions:[]},
+  {id:146,name:'Square Enix Nendoroid — NieR:Automata A2 [YoRHa Tipo 2] (Reposición)',cat:'NieR:Automata',sub:'Figuras',price:'$688.80',img:'https://m.media-amazon.com/images/I/61vguD1THML._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/61vguD1THML._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/511ca1rQWAL._AC_.jpg'],tags:['nier','nier automata','square enix','nendoroid','a2','yorha','figura'],desc:'Reposición de figura articulada de plástico prepintado sin escala Nendoroid A2 por Square Enix.',versions:[]},
+  {id:147,name:'Nendoroid NieR:Automata — A2 [YoRHa Tipo A No.2] Versión de Pelo Corto',cat:'NieR:Automata',sub:'Figuras',price:'$1,491.84',img:'https://m.media-amazon.com/images/I/51OrhevIQUL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51OrhevIQUL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/51CQPlqX9aL._AC_.jpg'],tags:['nier','nier automata','nendoroid','a2','pelo corto','short hair','yorha','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid A2 versión de pelo corto.',versions:[]},
+  {id:148,name:'NieR:Automata Ver1.1a — 2B [YoRHa No.2B] Figura Terminada Pintada (Escala 1/7)',cat:'NieR:Automata',sub:'Figuras',price:'$3,696.00',img:'https://m.media-amazon.com/images/I/51+D9YodziL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51+D9YodziL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/51IObalaetL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/51CzEuNj5gL._AC_SL1000_.jpg'],tags:['nier','nier automata','2b','yorha','escala 1/7','figura'],desc:'Figura terminada pintada de plástico a escala 1/7 de NieR:Automata Ver1.1a 2B [YoRHa No.2B].',versions:[]},
+  {id:149,name:'NieR:Automata Ver1.1a — A2 [YoRHa Tipo A No.2] Figura Prepintada (Escala 1/7)',cat:'NieR:Automata',sub:'Figuras',price:'$3,126.82',img:'https://m.media-amazon.com/images/I/51V0oXPtLlL._AC_SL1014_.jpg',imgs:['https://m.media-amazon.com/images/I/51V0oXPtLlL._AC_SL1014_.jpg','https://m.media-amazon.com/images/I/61Owa2HIzCL._AC_SL1130_.jpg'],tags:['nier','nier automata','a2','yorha','escala 1/7','figura'],desc:'Producto plástico prepintado a escala 1/7 de NieR:Automata Ver1.1a A2 [YoRHa Tipo A No.2].',versions:[]},
+  {id:150,name:'FREEing NieR:Automata Ver1.1a — A2 [YoRHa Tipo A No.2] Bunny Ver. (Escala 1/4, Segunda Orden)',cat:'NieR:Automata',sub:'Figuras',price:'$4,614.79',img:'https://m.media-amazon.com/images/I/610Aw83Ro-L._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/610Aw83Ro-L._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/61qm7aZXNXL._AC_SL1300_.jpg','https://m.media-amazon.com/images/I/61D9B8hqn2L._AC_SL1124_.jpg'],tags:['nier','nier automata','freeing','a2','bunny','escala 1/4','yorha','figura'],desc:'Figura plástica prepintada a escala 1/4 de A2 Bunny Ver. por FREEing (Segunda Orden).',versions:[]},
+  {id:151,name:'FREEing NieR:Automata Ver1.1a — 2B [YoRHa No.2 Tipo B] Bunny Ver. (Escala 1/4, Segundo Pedido)',cat:'NieR:Automata',sub:'Figuras',price:'$6,686.40',img:'https://m.media-amazon.com/images/I/61x-S3m9U1L._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/61x-S3m9U1L._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71PerkzYdfL._AC_SL1432_.jpg','https://m.media-amazon.com/images/I/71LOmrWGSsL._AC_SL1432_.jpg','https://m.media-amazon.com/images/I/71+oljiNDGL._AC_SL1432_.jpg','https://m.media-amazon.com/images/I/61hwOGbrQFL._AC_SL1124_.jpg'],tags:['nier','nier automata','freeing','2b','bunny','escala 1/4','yorha','figura'],desc:'Figura plástica prepintada a escala 1/4 de 2B Bunny Ver. por FREEing (Segundo Pedido).',versions:[]},
+  {id:152,name:'TAMASHII NATIONS S.H.Figuarts — NieR:Automata Ver1.1a 9S Figura Articulada (Aprox. 145mm)',cat:'NieR:Automata',sub:'Figuras',price:'$939.12',img:'https://m.media-amazon.com/images/I/51SZgH-CUgL._AC_SL1488_.jpg',tags:['nier','nier automata','tamashii nations','sh figuarts','9s','articulada','figura'],desc:'Figura articulada prepintada de PVC y ABS S.H.Figuarts 9S, aprox. 145mm de altura.',versions:[]},
+  {id:153,name:'Ichiban Sho Estatua de Coleccionista — NieR:Automata 2B (Por la Gloria de la Humanidad)',cat:'NieR:Automata',sub:'Figuras',price:'$1,511.83',img:'https://m.media-amazon.com/images/I/51ZOIKdQXsL._AC_SL1200_.jpg',imgs:['https://m.media-amazon.com/images/I/51ZOIKdQXsL._AC_SL1200_.jpg','https://m.media-amazon.com/images/I/61KKyx6SqyL._AC_SL1200_.jpg'],tags:['nier','nier automata','ichiban sho','2b','estatua','gloria de la humanidad','figura'],desc:'Estatua de coleccionista Ichiban Sho de NieR:Automata 2B (For the Glory of Mankind).',versions:[]},
+  {id:154,name:'Lotería Conmemorativa de Emisión 2 — NieR:Automata Ver1.1a YoRHa Prize A2 Short Hair Ver.',cat:'NieR:Automata',sub:'Figuras',price:'$1,495.20',img:'https://m.media-amazon.com/images/I/41+6NXDFCPL._AC_SL1000_.jpg',tags:['nier','nier automata','loteria','kuji','a2','short hair','pelo corto','yorha','figura'],desc:'Figura YoRHa Prize A2 Short Hair Ver. de la Lotería Conmemorativa de Emisión 2 de NieR:Automata Ver1.1a.',versions:[]},
+
+  // GODDESS OF VICTORY: NIKKE (Bandai / TCG & Coleccionables)
+  {id:91,name:'Bandai Goddess of Victory: NIKKE — Metallic Pass Collection Ver.2 (BOX 20 packs)',cat:'NIKKE',sub:'Bandai / TCG',price:'$1,171.80',img:'https://m.media-amazon.com/images/I/91I96o-LZoL._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/91I96o-LZoL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/81q18cxt6GL._AC_SL1500_.jpg'],tags:['nikke','goddess of victory','bandai','metallic pass','tcg','cartas','tarjetas','box'],desc:'Caja cerrada con 20 sobres de tarjetas metálicas coleccionables Ver.2. Edición japonesa.',versions:[]},
+  {id:92,name:'Bandai UNION ARENA Booster Pack — Goddess of Victory: NIKKE [UA18BT] (Caja 16 sobres)',cat:'NIKKE',sub:'Bandai / TCG',price:'$1,478.40',img:'https://m.media-amazon.com/images/I/81vy3t1YH2L._AC_SX522_.jpg',imgs:['https://m.media-amazon.com/images/I/81vy3t1YH2L._AC_SX522_.jpg','https://m.media-amazon.com/images/I/815CbIEYRnL._AC_SL1500_.jpg'],tags:['nikke','goddess of victory','bandai','union arena','ua18bt','booster pack','tcg','cartas','box'],desc:'Caja con 16 sobres Booster Pack UNION ARENA [UA18BT]. Edición japonesa.',versions:[]},
+  {id:93,name:'[Bonus promocional incluido] TCG Goddess of Victory: NIKKE NIVEL ARENA Booster Pack BT03 Unbreakable BOX',cat:'NIKKE',sub:'Bandai / TCG',price:'$1,128.96',img:'https://m.media-amazon.com/images/I/51HBNtwp6pL._AC_SX679_.jpg',tags:['nikke','goddess of victory','nivel arena','bt03','unbreakable','booster pack','tcg','cartas','bonus','box'],desc:'Caja Booster Pack BT03 Unbreakable con bonus promocional incluido. Versión japonesa.',versions:[]},
+  {id:94,name:'[Bonus promocional incluido] TCG Goddess of Victory: NIKKE NIVEL ARENA Special Booster Pack 2025 SB01 BOX',cat:'NIKKE',sub:'Bandai / TCG',price:'$1,260.00',img:'https://m.media-amazon.com/images/I/51QkoAgFmaL._AC_SX679_.jpg',tags:['nikke','goddess of victory','nivel arena','sb01','special booster','tcg','cartas','bonus','box'],desc:'Caja Special Booster Pack 2025 SB01 con bonus promocional incluido. Versión japonesa.',versions:[]},
+  {id:95,name:'Bandai UNION ARENA Precioso Booster Pack — Diosa de la Victoria: NIKKE [PC02BT] (Caja Pack de 10)',cat:'NIKKE',sub:'Bandai / TCG',price:'$1,848.00',img:'https://m.media-amazon.com/images/I/81Oc9dMWt0L._AC_SL1500_.jpg',tags:['nikke','goddess of victory','bandai','union arena','precious booster','pc02bt','tcg','cartas','box'],desc:'Caja con 10 sobres Precious Booster Pack UNION ARENA [PC02BT]. Edición japonesa.',versions:[]},
+
+
+  // ONE PIECE (Figuras, LEGO, Coleccionables y Juego de Cartas)
+  {id:96,name:'Banpresto Ichiban Kuji One Piece Recuerdos 2 — Premio B Figura Edward Newgate',cat:'ONE PIECE',sub:'Figuras',price:'$1,508.64',img:'https://m.media-amazon.com/images/I/61MmgfVyBFL._AC_.jpg',tags:['one piece','banpresto','ichiban kuji','edward newgate','barbablanca','whitebeard','figura'],desc:'Figura colorida de Edward Newgate (Premio B, 1 tipo en total). Ref. Amazon JP: B01I1HMITE.',versions:[]},
+  {id:97,name:'LEGO One Piece — Barco Pirata Going Merry',cat:'ONE PIECE',sub:'Merch',price:'$2,762.59',img:'https://m.media-amazon.com/images/I/81ZN5lCGXpL._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/81ZN5lCGXpL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71dbdrAuIXL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/81jNPgIF3RL._AC_SL1500_.jpg'],tags:['one piece','lego','barco pirata','going merry','set','construccion'],desc:'Set de construcción LEGO One Piece Barco Pirata. Ref. Amazon JP: B0DWDQYB87.',versions:[]},
+  {id:98,name:'SPICA BOX Loader — Caja Acrílica Magnética UV 97% para Cartas One Piece',cat:'ONE PIECE',sub:'Cartas',price:'$586.32',img:'https://m.media-amazon.com/images/I/812EkCut5VL._AC_SL1500_.jpg',tags:['one piece','spica','box loader','caja','acrilico','uv','cartas','tcg','protector'],desc:'Caja de almacenamiento magnético acrílico con corte UV 97%, compatible con cajas de cartas de One Piece. Ref. Amazon JP: B0BW8MB63J.',versions:[]},
+  {id:99,name:'Bandai Bikkura Tamago — ONE PIECE Vol.3',cat:'ONE PIECE',sub:'Merch',price:'$105.17',img:'https://m.media-amazon.com/images/I/81yBaDzr3QL._AC_SL1500_.jpg',tags:['one piece','bandai','bikkura tamago','vol 3','coleccionable'],desc:'Bikkura Tamago ONE PIECE Vol.3 con figura coleccionable sorpresa. Ref. Amazon JP: B0FPDXSZMH.',versions:[]},
+  {id:100,name:'Bandai Bikkura Tamago — ONE PIECE',cat:'ONE PIECE',sub:'Merch',price:'$206.14',img:'https://m.media-amazon.com/images/I/815bgB7QxNL._AC_SL1500_.jpg',tags:['one piece','bandai','bikkura tamago','coleccionable'],desc:'Bikkura Tamago ONE PIECE con figura coleccionable sorpresa. Ref. Amazon JP: B0DFCJJTS7.',versions:[]},
+  {id:101,name:'Bandai Bikkura Tamago — ONE PIECE Vol.2',cat:'ONE PIECE',sub:'Merch',price:'$162.79',img:'https://m.media-amazon.com/images/I/81vemQdblfL._AC_SL1500_.jpg',tags:['one piece','bandai','bikkura tamago','vol 2','coleccionable'],desc:'Bikkura Tamago ONE PIECE Vol.2 con figura coleccionable sorpresa. Ref. Amazon JP: B0DT41QKX6.',versions:[]},
+  {id:102,name:'ENSKY UNO — Edición ONE PIECE (H87×W56mm, 2 a 10 jugadores)',cat:'ONE PIECE',sub:'UNO / Cartas',price:'$259.22',img:'https://m.media-amazon.com/images/I/51M2c5urlbL._AC_.jpg',tags:['one piece','uno','ensky','cartas','juego de mesa'],desc:'Juego de cartas UNO edición ONE PIECE por ENSKY. Tamaño aprox. H87×W56mm en papel, para 2 a 10 personas. Ref. Amazon JP: B0DFPZ19P9.',versions:[]},
+  {id:103,name:'Bandai ONE PIECE Card Game — Extra Booster Crisis de Cabeza Huevo [EB-04] (Caja 24 sobres)',cat:'ONE PIECE',sub:'Cartas',price:'$2,494.80',img:'https://m.media-amazon.com/images/I/61cPSpNbx9L._AC_SL1200_.jpg',tags:['one piece','bandai','card game','cartas','tcg','egghead crisis','eb-04','eb04','booster','box'],desc:'Caja con 24 sobres Extra Booster Egghead Crisis [EB-04]. Edición japonesa. Ref. Amazon JP: B0FX1Z5SPZ.',versions:[]},
+  {id:104,name:'Bandai ONE PIECE Card Game — Booster Pack Aventura en la Isla de Dios [OP-15] (Caja 24 sobres)',cat:'ONE PIECE',sub:'Cartas',price:'$1,680.00',img:'https://m.media-amazon.com/images/I/61EvBG8mJ-L._AC_SL1200_.jpg',tags:['one piece','bandai','card game','cartas','tcg','isla de dios','op-15','op15','booster','box'],desc:'Caja con 24 sobres Booster Pack Aventura en la Isla de Dios [OP-15]. Edición japonesa. Ref. Amazon JP: B0G2VKBZML.',versions:[]},
+  {id:105,name:'Bandai ONE PIECE Card Game — Los Siete Campeones del Mar Azul [OP-14] (Caja 24 sobres)',cat:'ONE PIECE',sub:'Cartas',price:'$1,844.64',img:'https://m.media-amazon.com/images/I/61dyqw8LzvL._AC_SL1200_.jpg',tags:['one piece','bandai','card game','cartas','tcg','siete campeones','op-14','op14','booster','box'],desc:'Caja con 24 sobres Booster Pack Los Siete Campeones del Mar Azul [OP-14]. Edición japonesa. Ref. Amazon JP: B0FQB2BQHM.',versions:[]},
+  {id:106,name:'Bandai ONE PIECE Card Game — Premium Booster THE BEST Vol.2 [PRB-02] (Caja 10 sobres)',cat:'ONE PIECE',sub:'Cartas',price:'$2,267.66',img:'https://m.media-amazon.com/images/I/61q8z2yzGFL._AC_SL1200_.jpg',tags:['one piece','bandai','card game','cartas','tcg','the best vol 2','prb-02','prb02','premium booster','box'],desc:'Caja con 10 sobres Premium Booster ONE PIECE Card The Best Vol.2 [PRB-02]. Edición japonesa. Ref. Amazon JP: B0F1SJY5S3.',versions:[]},
+  {id:107,name:'Bandai ONE PIECE Card Game — Extra Booster ONE PIECE Heroines Edición [EB-03]',cat:'ONE PIECE',sub:'Cartas',price:'$2,268.00',img:'https://m.media-amazon.com/images/I/61X1xcYYFCL._AC_SL1088_.jpg',tags:['one piece','bandai','card game','cartas','tcg','heroines','eb-03','eb03','extra booster','box'],desc:'Caja Extra Booster ONE PIECE Heroines Edition [EB-03]. Edición japonesa. Ref. Amazon JP: B0FJ7Z6RML.',versions:[]},
+  {id:108,name:'Bandai ONE PIECE Card Game — El Vínculo entre Maestro y Discípulo [OP-12] (Caja 24 sobres)',cat:'ONE PIECE',sub:'Cartas',price:'$3,192.00',img:'https://m.media-amazon.com/images/I/61Rt+Gkfb3L._AC_SL1200_.jpg',tags:['one piece','bandai','card game','cartas','tcg','maestro y discipulo','op-12','op12','booster','box'],desc:'Caja con 24 sobres Booster Pack El vínculo entre maestro y discípulo [OP-12]. Edición japonesa. Ref. Amazon JP: B0DW3R4T9G.',versions:[]},
+  {id:109,name:'Bandai ONE PIECE Card Game — Booster Pack World’s Strongest Warrior [OP-17] (Caja 24 sobres)',cat:'ONE PIECE',sub:'Cartas',price:'$971.38',img:'https://m.media-amazon.com/images/I/61DEiJm305L._AC_SL1200_.jpg',tags:['one piece','bandai','card game','cartas','tcg','worlds strongest warrior','op-17','op17','booster','box'],desc:'Caja con 24 sobres Booster Pack World’s Strongest Warrior [OP-17]. Edición japonesa. Ref. Amazon JP: B0H43ZX8LK.',versions:[]},
+  {id:110,name:'Bandai ONE PIECE Card Game — Booster Pack Royal Bloodline [OP-10] (Caja 24 sobres)',cat:'ONE PIECE',sub:'Cartas',price:'$2,436.00',img:'https://m.media-amazon.com/images/I/61jZKJjv48L._AC_SL1200_.jpg',tags:['one piece','bandai','card game','cartas','tcg','royal bloodline','op-10','op10','booster','box'],desc:'Caja con 24 sobres Booster Pack Royal Bloodline [OP-10]. Edición japonesa. Ref. Amazon JP: B0DDWZWW1Z.',versions:[]},
+
+  // COLECCIÓN JUEGOS DE CARTAS UNO (Ediciones Temáticas ENSKY y Mattel)
+  {id:111,name:'Mattel Juego UNO — Dragon Ball Z (2 a 10 jugadores)',cat:'UNO',sub:'Cartas',price:'$129.02',img:'https://m.media-amazon.com/images/I/81tXp9gbLmL._AC_SL1500_.jpg',tags:['uno','mattel','dragon ball z','goku','cartas','juego de fiesta'],desc:'Juego de cartas UNO edición Dragon Ball Z para fiesta (2 a 10 jugadores). Ref. Amazon JP: B0BQGZBPYF.',versions:[]},
+  {id:112,name:'ENSKY UNO — Los Quintillizos Esenciales (The Quintessential Quintuplets)',cat:'UNO',sub:'Cartas',price:'$258.72',img:'https://m.media-amazon.com/images/I/51kP8HtgNHL._AC_.jpg',tags:['uno','ensky','quintillizos','quintillizas','gotoubun','cartas'],desc:'Juego de cartas UNO edición Los Quintillizos Esenciales por ENSKY. Ref. Amazon JP: B0DRP2WGMT.',versions:[]},
+  {id:113,name:'ENSKY UNO — NARUTO Shippuden (H87×W56mm)',cat:'UNO',sub:'Cartas',price:'$161.95',img:'https://m.media-amazon.com/images/I/71oaE+Skt+L._AC_SL1280_.jpg',tags:['uno','ensky','naruto','shippuden','cartas'],desc:'Juego de cartas UNO edición NARUTO Shippuden por ENSKY. Tamaño aprox. H87×W56mm. Ref. Amazon JP: B0CNKBGBH6.',versions:[]},
+  {id:114,name:'Mattel UNO — ¡KPOP Chicas! Juego de Cazadores de Demonios (2 a 10 jugadores)',cat:'UNO',sub:'Cartas',price:'$154.22',img:'https://m.media-amazon.com/images/I/81htCw1Tx1L._AC_SL1500_.jpg',tags:['uno','mattel','kpop','cazadores de demonios','demon hunters','cartas','party goods'],desc:'Juego de cartas UNO KPOP Chicas Cazadores de Demonios Party Goods (2 a 10 jugadores). Ref. Amazon JP: B0G442F491.',versions:[]},
+  {id:115,name:'ENSKY UNO — ¡Haikyuu!! Cartas de Juego (H87×W56mm)',cat:'UNO',sub:'Cartas',price:'$171.02',img:'https://m.media-amazon.com/images/I/81CnghzUJvL._AC_SL1500_.jpg',tags:['uno','ensky','haikyuu','voleibol','cartas'],desc:'Juego de cartas UNO edición Haikyuu!! por ENSKY. Tamaño aprox. H87×W56mm. Ref. Amazon JP: B0CNK9MWJL.',versions:[]},
+  {id:116,name:'Mattel Game UNO — Minecraft Juego Educativo de Cartas (112 cartas, 2 a 10 jugadores)',cat:'UNO',sub:'Cartas',price:'$258.72',img:'https://m.media-amazon.com/images/I/71VJmOL9QpL._AC_SL1500_.jpg',tags:['uno','mattel','minecraft','cartas','party goods'],desc:'Juego de cartas UNO edición Minecraft con 112 cartas para 2 a 10 jugadores. Ref. Amazon JP: B074RCV4HQ.',versions:[]},
+
+
+  // ZENLESS ZONE Z. (Figuras a escala, POP UP PARADE, Nendoroid y Merch Oficial)
+  {id:117,name:'Zenless Zone Zero — Victoria Economía Doméstica Ellen Joe Ver. (Escala 1/7)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$4,452.00',img:'https://m.media-amazon.com/images/I/51RuF4GFrIL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51RuF4GFrIL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/61Ze6+qu34L._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/61PDWpGqnDL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71QMhvocoXL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71vHAdGhJ9L._AC_SL1500_.jpg'],tags:['zenless zone zero','zzz','ellen joe','victoria housekeeping','escala 1/7','figura'],desc:'Figura pintada a escala 1/7 de PVC y ABS. Envío estimado entre el 27 de noviembre y el 5 de diciembre.',versions:[]},
+  {id:118,name:'Gift+ Series Zenless Zone Zero — Glamorous Promenade Figura Terminada Ver. (Escala 1/8)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,512.00',img:'https://m.media-amazon.com/images/I/61JIgnU1+xL._AC_SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/61JIgnU1+xL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71DPm1lFtML._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/61zNpKpaNpL._AC_SL1500_.jpg'],tags:['zenless zone zero','zzz','gift+','glamorous promenade','escala 1/8','figura'],desc:'Figura terminada de PVC y ABS a escala 1/8 (Gift+ Series). Lanzamiento previsto: 30 de junio de 2027.',versions:[]},
+  {id:119,name:'Zenless Zone Zero — Victoria Economía Doméstica Von Lycan Ver. (Escala 1/7)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$4,704.00',img:'https://m.media-amazon.com/images/I/51CsDJdnrFL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51CsDJdnrFL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/616-muoiIRL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/61bSeGcgC+L._AC_SL1500_.jpg'],tags:['zenless zone zero','zzz','von lycaon','von lycan','victoria housekeeping','escala 1/7','figura'],desc:'Figura pintada a escala 1/7 de PVC y ABS de Von Lycan (Victoria Economía Doméstica).',versions:[]},
+  {id:120,name:'Zenless Zone Zero — Karin Wicks (Corin Wickes) Figura Pintada (Escala 1/7)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$4,368.00',img:'https://m.media-amazon.com/images/I/51nylq8uxGL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51nylq8uxGL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/61dGn0dFzBL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/61G3yQxxvCL._AC_SL1500_.jpg'],tags:['zenless zone zero','zzz','karin wicks','corin wickes','victoria housekeeping','escala 1/7','figura'],desc:'Figura pintada a escala 1/7 de PVC y ABS de Karin Wicks (Corin Wickes).',versions:[]},
+  {id:121,name:'Zenless Zone Zero — Figura Prepintada de PVC y ABS (Escala 1/7)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$4,200.00',img:'https://m.media-amazon.com/images/I/51Q7dTKuL5L._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51Q7dTKuL5L._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/71xA6iYPmjL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/61eF5shke5L._AC_SL1500_.jpg'],tags:['zenless zone zero','zzz','escala 1/7','pvc','abs','figura'],desc:'Figura prepintada de PVC y ABS a escala 1/7 oficial de Zenless Zone Zero.',versions:[]},
+  {id:122,name:'Zenless Zone Zero — Astra Yao Ver. Figura Pintada (Escala 1/7)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$4,704.00',img:'https://m.media-amazon.com/images/I/5104E5dpFHL._AC_SL1080_.jpg',imgs:['https://m.media-amazon.com/images/I/5104E5dpFHL._AC_SL1080_.jpg','https://m.media-amazon.com/images/I/718ZCcvFWkL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/71F4ZiQv3BL._AC_SL1480_.jpg'],tags:['zenless zone zero','zzz','astra yao','escala 1/7','figura'],desc:'Figura pintada a escala 1/7 de PVC y ABS de Astra Yao.',versions:[]},
+  {id:123,name:'Good Smile Arts Shanghai POP UP PARADE SP — Zenless Zone Zero Grace Howard',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,092.00',img:'https://m.media-amazon.com/images/I/61WUCigC9BL._AC_SL1331_.jpg',tags:['zenless zone zero','zzz','pop up parade','grace howard','good smile','figura'],desc:'Figura de plástico prepintado sin escala POP UP PARADE SP de Grace Howard. Ref. Amazon JP: B0FGXQBC8S.',versions:[]},
+  {id:124,name:'Good Smile Arts Shanghai POP UP PARADE SP — Zenless Zone Zero Creta Veloborg (Koleda)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,092.00',img:'https://m.media-amazon.com/images/I/61y37ELUxRL._AC_SL1000_.jpg',tags:['zenless zone zero','zzz','pop up parade','creta veloborg','koleda belobog','good smile','figura'],desc:'Figura terminada de plástico prepintado sin escala POP UP PARADE SP de Creta Veloborg.',versions:[]},
+  {id:125,name:'Good Smile Arts Shanghai POP UP PARADE SP — Zenless Zone Zero Akira (Wise)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$890.40',img:'https://m.media-amazon.com/images/I/61YgCL8RklL._AC_SL1398_.jpg',tags:['zenless zone zero','zzz','pop up parade','akira','wise','good smile','figura'],desc:'Figura acabada prepintada de plástico sin escala POP UP PARADE SP de Akira.',versions:[]},
+  {id:126,name:'Zenless Zone Zero — Figura Chibi de Intercambio Serie TinyAgents (Aleatoria)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$588.00',img:'https://m.media-amazon.com/images/I/61vo+pcEZfL._AC_SL1328_.jpg',imgs:['https://m.media-amazon.com/images/I/61vo+pcEZfL._AC_SL1328_.jpg','https://m.media-amazon.com/images/I/81+y4rsqxiL._AC_SL1500_.jpg','https://m.media-amazon.com/images/I/61J3v5DjCML._AC_SL1000_.jpg'],tags:['zenless zone zero','zzz','chibi','tinyagents','figura','coleccionable'],desc:'Figura de intercambio de personajes Chibi de la serie TinyAgents. Bienes oficiales únicos (aleatorios).',versions:[]},
+  {id:127,name:'Good Smile Arts Shanghai HELLO! GOOD SMILE — Zenless Zone Zero Ambi Demara (Anby)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$420.00',img:'https://m.media-amazon.com/images/I/51DDDKYWPzL._AC_SL1068_.jpg',tags:['zenless zone zero','zzz','hello good smile','ambi demara','anby demara','figura'],desc:'Figura articulada de plástico sin escala prepintada HELLO! GOOD SMILE de Ambi Demara.',versions:[]},
+  {id:128,name:'Zenless Zone Zero — Correa Bangboo Serie Nnanna SP Yias Eous (Bienes Oficiales)',cat:'Zenless Zone Z.',sub:'Merch',price:'$604.80',img:'https://m.media-amazon.com/images/I/51Sm66XQd7L._AC_SL1080_.jpg',tags:['zenless zone zero','zzz','correa','bangboo','eous','nnanna','merch'],desc:'Correa oficial de la serie Nnanna SP Yias Eous de Zenless Zone Zero.',versions:[]},
+  {id:129,name:'Zenless Zone Zero — Almohada Corporal / Cojín Cola de Ellen Joe (50cm / 80cm)',cat:'Zenless Zone Z.',sub:'Merch',price:'$672.00 - $924.00',img:'https://m.media-amazon.com/images/I/51t3CQYA0LL._AC_SL1500_.jpg',tags:['zenless zone zero','zzz','ellen joe','almohada','cojin','cola','merch','peluche'],desc:'Almohada corporal cojín de cola de Ellen Joe de alta elasticidad y tacto suave. Envío en enero.',versions:['50cm ($672.00 MXN)','80cm ($924.00 MXN)']},
+  {id:130,name:'Nendoroid Zenless Zone Zero — Rin (Belle) Figura Articulada',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,260.00',img:'https://m.media-amazon.com/images/I/61ERkyPNSuL._AC_SL1000_.jpg',tags:['zenless zone zero','zzz','nendoroid','rin','belle','figura'],desc:'Figura articulada Nendoroid oficial de Rin (Belle) de Zenless Zone Zero.',versions:[]},
+  {id:131,name:'Nendoroid Zenless Zone Zero — Akira (Wise) Figura Articulada',cat:'Zenless Zone Z.',sub:'Figuras',price:'$840.00',img:'https://m.media-amazon.com/images/I/51QV0Z5PSlL._AC_SL1048_.jpg',tags:['zenless zone zero','zzz','nendoroid','akira','wise','figura'],desc:'Figura articulada Nendoroid oficial de Akira (Wise) de Zenless Zone Zero.',versions:[]},
+  {id:132,name:'Good Smile Arts Shanghai Nendoroid — Zenless Zone Zero Hugo Vlado Figura Articulada',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,164.24',img:'https://m.media-amazon.com/images/I/514E5p3MCvL._AC_SL1000_.jpg',tags:['zenless zone zero','zzz','nendoroid','hugo vlado','hugo vlad','good smile','figura'],desc:'Figura articulada Nendoroid oficial de Hugo Vlado por Good Smile Arts Shanghai.',versions:[]},
+  {id:133,name:'Good Smile Arts Shanghai Nendoroid — Zenless Zone Zero Aria Figura Articulada (100mm)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,260.00',img:'https://m.media-amazon.com/images/I/51op31zAJKL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51op31zAJKL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/61D3Zv5tJrL._AC_SL1125_.jpg','https://m.media-amazon.com/images/I/61-zfh5aJEL._AC_SL1125_.jpg','https://m.media-amazon.com/images/I/61MAE5O7DYL._AC_SL1125_.jpg'],tags:['zenless zone zero','zzz','nendoroid','aria','good smile','figura'],desc:'Figura articulada Nendoroid de Aria con soporte dedicado (aprox. 100mm de altura total).',versions:[]},
+  {id:134,name:'Good Smile Arts Shanghai Nendoroid — Zenless Zone Zero Seth Lowell Figura Articulada',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,176.00',img:'https://m.media-amazon.com/images/I/61N76+kOE8L._AC_SL1000_.jpg',tags:['zenless zone zero','zzz','nendoroid','seth lowell','good smile','figura'],desc:'Figura articulada Nendoroid oficial de Seth Lowell por Good Smile Arts Shanghai.',versions:[]},
 ];
 
 // Agrupación de productos por sección
 const cdIds=[25,26,27,28,29,30,31,32,33,34,35,36];
 const blurayIds=[89,90,1,2,3,4,5,6,7,8,37,38,39];
 const librosIds=[9,10,11,12,13,14];
-const figurasIds=[15,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88];
-const merchIds=[16,17,18,19,20,21,22,23,24];
+const nierIds=[135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154];
+const zzzIds=[117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134];
+const figurasIds=[15,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,117,118,119,120,121,122,123,124,125,126,127,130,131,132,133,134,96,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74];
+const merchIds=[16,17,18,19,20,21,22,23,24,128,129,97,99,100,101];
 const vinilosIds=[40];
+const nikkeIds=[91,92,93,94,95];
+const onepieceIds=[96,97,98,99,100,101,102,103,104,105,106,107,108,109,110];
+const unoIds=[102,111,112,113,114,115,116];
+const cartasIds=[98,103,104,105,106,107,108,109,110,91,92,93,94,95,102,111,112,113,114,115,116];
 
 // Definición de categorías para la vista dedicada
 const CATEGORY_DEFS = {
@@ -572,7 +720,12 @@ const CATEGORY_DEFS = {
   proximamente:{title:'Próximamente', ids:[], emptyMsg:'Muy pronto encontrarás más artículos disponibles en el catálogo.'},
   ado:{title:'Ado', filterFn:p=>p.cat==='Ado', groupBy:'sub'},
   umamusume:{title:'Uma Musume', filterFn:p=>p.cat==='Uma Musume'},
-  nier:{title:'NieR:Automata', filterFn:p=>p.cat==='NieR:Automata'},
+  nier:{title:'NieR:Automata', ids:nierIds},
+  zzz:{title:'Zenless Zone Zero', ids:zzzIds, groupBy:'zzz_sub'},
+  nikke:{title:'Goddess of Victory: NIKKE', filterFn:p=>p.cat==='NIKKE'},
+  onepiece:{title:'ONE PIECE', ids:onepieceIds, groupBy:'onepiece_sub'},
+  uno:{title:'Colección UNO', ids:unoIds},
+  cartas:{title:'Cartas y Juegos de Cartas (TCG / UNO)', ids:cartasIds, groupBy:'cartas_cat'},
 };
 
 // Estado de la aplicación
@@ -586,8 +739,7 @@ function normalizeStr(str){
   return String(str||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 }
 function getThumbUrl(url){
-  if(!url || !url.includes('i.imgur.com')) return url;
-  return url.replace(/\.([a-zA-Z]+)$/, 'l.$1');
+  return url;
 }
 function parsePriceValue(str){
   const m=String(str).replace(/,/g,'').match(/[\d.]+/);
@@ -660,10 +812,10 @@ function cardHTML(p){
   const thumb = getThumbUrl(p.img);
   return `
     <div class="card" data-pid="${p.id}">
-      <div class="card-img">${p.img?`<img src="${thumb}" onerror="this.onerror=null;this.src='${p.img}'" alt="${p.name}" loading="lazy" onclick="openImageZoom('${p.img}')">`:(p.emoji||'📦')}</div>
+      <div class="card-img">${p.img?`<img src="${p.img}" referrerpolicy="no-referrer" alt="${p.name}" loading="lazy" onclick="openImageZoom('${p.img}',${p.id})">${p.imgs&&p.imgs.length>1?`<span class="multi-img-badge">📷 ${p.imgs.length} fotos</span>`:''}`:(p.emoji||'📦')}</div>
       <div class="card-body">
         <div class="card-meta">
-          <div class="card-cat">${p.sub?`Ado · ${p.sub}`:p.cat}</div>
+          <div class="card-cat">${p.sub?`${p.cat} · ${p.sub}`:p.cat}</div>
           <div class="card-name">${p.name}</div>
           ${p.versions&&p.versions.length?`
             <div class="versions">
@@ -685,12 +837,18 @@ function cardHTML(p){
 function renderRow(trackId, ids){
   const track=document.getElementById(trackId);
   const items=ids.map(id=>P.find(p=>p.id===id)).filter(Boolean);
-  track.innerHTML=items.map(p=>`<div id="product-${p.id}">${cardHTML(p)}</div>`).join('');
+  track.innerHTML=items.map(p=>`<div id="${trackId}-product-${p.id}" data-product-anchor="${p.id}">${cardHTML(p)}</div>`).join('');
 }
 function renderEmptyRow(containerId, message){
   document.getElementById(containerId).innerHTML=`<div class="empty-row"><div class="icon">🕐</div>${message}</div>`;
 }
 function buildSections(){
+  renderRow('row-nier', nierIds);
+  renderRow('row-zzz', zzzIds);
+  renderRow('row-onepiece', onepieceIds);
+  renderRow('row-cartas', cartasIds);
+  renderRow('row-uno', unoIds);
+  renderRow('row-nikke', nikkeIds);
   renderRow('row-cd', cdIds);
   renderRow('row-bluray', blurayIds);
   renderRow('row-libros', librosIds);
@@ -743,16 +901,59 @@ function renderCategoryView(){
   const items=getCategoryItems(def);
 
   if(!items.length){
-    container.innerHTML=`<div class="empty-row"><div class="icon">🕐</div>${def.emptyMsg||'Aún no hay productos en esta categoría.'}</div>`;
+    container.innerHTML=`<div class="empty-row"><div class="icon">${def.emptyIcon||'🕐'}</div>${def.emptyMsg||'Aún no hay productos en esta categoría.'}</div>`;
     return;
   }
   if(def.groupBy==='franchise'){
-    const order=['Ado','Uma Musume','NieR:Automata'];
+    const order=['Zenless Zone Z.','Ado','ONE PIECE','Uma Musume','NieR:Automata'];
     let html='';
-    order.forEach((label,i)=>{
-      const group=items.filter(p=>(p.cat==='Ado'?'Ado':p.cat)===label);
+    let first=true;
+    order.forEach(label=>{
+      const group=items.filter(p=>p.cat===label);
       if(!group.length)return;
-      html+=`<div class="cat-subgroup-title${i===0?' first':''}">${label} (${group.length})</div><div class="grid">${sortItems(group, currentSortOrder).map(p=>cardHTML(p)).join('')}</div>`;
+      html+=`<div class="cat-subgroup-title${first?' first':''}">${label} (${group.length})</div><div class="grid">${sortItems(group, currentSortOrder).map(p=>cardHTML(p)).join('')}</div>`;
+      first=false;
+    });
+    container.innerHTML=html;
+  }else if(def.groupBy==='zzz_sub'){
+    const order=[
+      {label:'Figuras a Escala, POP UP PARADE y Nendoroid', fn:p=>p.sub==='Figuras'},
+      {label:'Merch y Artículos Oficiales', fn:p=>p.sub==='Merch'}
+    ];
+    let html='', first=true;
+    order.forEach(g=>{
+      const group=items.filter(g.fn);
+      if(!group.length)return;
+      html+=`<div class="cat-subgroup-title${first?' first':''}">${g.label} (${group.length})</div><div class="grid">${sortItems(group, currentSortOrder).map(p=>cardHTML(p)).join('')}</div>`;
+      first=false;
+    });
+    container.innerHTML=html;
+  }else if(def.groupBy==='onepiece_sub'){
+    const order=[
+      {label:'Juegos de Cartas / Booster Packs y Accesorios', fn:p=>p.sub==='Cartas'||p.sub==='UNO / Cartas'},
+      {label:'Figuras', fn:p=>p.sub==='Figuras'},
+      {label:'Sets LEGO y Coleccionables Bikkura Tamago', fn:p=>p.sub==='Merch'}
+    ];
+    let html='', first=true;
+    order.forEach(g=>{
+      const group=items.filter(g.fn);
+      if(!group.length)return;
+      html+=`<div class="cat-subgroup-title${first?' first':''}">${g.label} (${group.length})</div><div class="grid">${sortItems(group, currentSortOrder).map(p=>cardHTML(p)).join('')}</div>`;
+      first=false;
+    });
+    container.innerHTML=html;
+  }else if(def.groupBy==='cartas_cat'){
+    const order=[
+      {label:'ONE PIECE Card Game y Protectores', fn:p=>p.cat==='ONE PIECE' && p.id!==102},
+      {label:'Goddess of Victory: NIKKE (Bandai / TCG)', fn:p=>p.cat==='NIKKE'},
+      {label:'Colección Juegos de Cartas UNO (ENSKY / Mattel)', fn:p=>p.cat==='UNO' || p.id===102}
+    ];
+    let html='', first=true;
+    order.forEach(g=>{
+      const group=items.filter(g.fn);
+      if(!group.length)return;
+      html+=`<div class="cat-subgroup-title${first?' first':''}">${g.label} (${group.length})</div><div class="grid">${sortItems(group, currentSortOrder).map(p=>cardHTML(p)).join('')}</div>`;
+      first=false;
     });
     container.innerHTML=html;
   }else if(def.groupBy==='sub'){
@@ -920,7 +1121,7 @@ function renderModalList(){
   let totalMin = 0;
   listEl.innerHTML = items.map(item=>{
     const p = item.prod;
-    const unitPrice = parsePriceValue(p.price);
+    const unitPrice = (item.ver && item.ver.includes('$')) ? parsePriceValue(item.ver) : parsePriceValue(p.price);
     totalMin += unitPrice * item.qty;
     return `
       <div class="selected-item">
@@ -1002,7 +1203,8 @@ function sendWhatsApp(){
     let totalMin = 0;
     const lista = items.map(item=>{
       const p = item.prod;
-      totalMin += parsePriceValue(p.price) * item.qty;
+      const unitP = (item.ver && item.ver.includes('$')) ? parsePriceValue(item.ver) : parsePriceValue(p.price);
+      totalMin += unitP * item.qty;
       const verTxt = item.ver ? ` [${item.ver}]` : '';
       const qtyTxt = item.qty > 1 ? `${item.qty}x ` : '';
       return `• ${qtyTxt}${p.name}${verTxt} (${p.price} MXN c/u)`;
@@ -1018,7 +1220,7 @@ function sendWhatsApp(){
 }
 
 // --- Carrusel de destacados ---
-const FEATURED_IDS=[89,1,81,86,44,43];
+const FEATURED_IDS=[135,151,117,119,97,108,89,91,111,1,44];
 let carouselIndex=0, carouselTimer=null, carouselSlides=[];
 let cTouchStartX=0, cTouchDeltaX=0, cIsTouching=false;
 
@@ -1029,9 +1231,9 @@ function buildCarousel(){
   const dotsEl=document.getElementById('carousel-dots');
   track.innerHTML=carouselSlides.map(p=>`
     <div class="carousel-slide" onclick="goToProduct(${p.id})">
-      <div class="carousel-slide-img"><img src="${getThumbUrl(p.img)}" onerror="this.onerror=null;this.src='${p.img}'" alt="${p.name}"></div>
+      <div class="carousel-slide-img"><img src="${p.img}" referrerpolicy="no-referrer" alt="${p.name}"></div>
       <div class="carousel-slide-info">
-        <div class="carousel-slide-tag">${p.sub?`Ado · ${p.sub}`:p.cat}</div>
+        <div class="carousel-slide-tag">${p.sub?`${p.cat} · ${p.sub}`:p.cat}</div>
         <div class="carousel-slide-name">${p.name}</div>
         <div class="carousel-slide-price">${p.price} <span>MXN</span></div>
       </div>
@@ -1075,7 +1277,7 @@ function restartCarouselAuto(){startCarouselAuto();}
 function goToProduct(id){
   goHome(true);
   setTimeout(()=>{
-    const el=document.getElementById('product-'+id);
+    const el=document.querySelector(`[data-product-anchor="${id}"]`);
     if(el){
       el.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});
       const card = el.querySelector('.card') || el;
@@ -1110,11 +1312,27 @@ let pinchStartDist=0, pinchStartScale=1;
 let isPanning=false, panStartX=0, panStartY=0, panOrigX=0, panOrigY=0;
 let lastTapTime=0;
 
-function openImageZoom(src){
+function switchZoomImage(src, thumbEl){
   const img=document.getElementById('img-zoom-img');
   img.src=src;
   zoomScale=1;zoomX=0;zoomY=0;
   applyZoom();
+  document.querySelectorAll('.img-zoom-thumb').forEach(t=>t.classList.toggle('active', t===thumbEl));
+}
+function openImageZoom(src, pid){
+  const img=document.getElementById('img-zoom-img');
+  img.src=src;
+  zoomScale=1;zoomX=0;zoomY=0;
+  applyZoom();
+  const thumbsEl=document.getElementById('img-zoom-thumbs');
+  const prod=pid?P.find(p=>p.id===pid):null;
+  if(prod && prod.imgs && prod.imgs.length>1){
+    thumbsEl.style.display='flex';
+    thumbsEl.innerHTML=prod.imgs.map((u,idx)=>`<img src="${u}" class="img-zoom-thumb ${u===src?'active':''}" onclick="event.stopPropagation();switchZoomImage('${u}',this)" alt="Vista ${idx+1}">`).join('');
+  }else{
+    thumbsEl.style.display='none';
+    thumbsEl.innerHTML='';
+  }
   document.getElementById('img-zoom-overlay').classList.add('open');
 }
 function closeImageZoom(){
