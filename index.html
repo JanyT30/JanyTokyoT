@@ -14,6 +14,20 @@
   body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#fafafa;color:#1a1a1a}
   :root{--red:#c0392b;--red-dark:#a93226;--border:#e5e5e5;--muted:#666;--bg:#f4f4f4}
   
+  /* Buen Fin Promo Banner & Cart Rewards */
+  .buenfin-banner{background:linear-gradient(90deg,#8e1b10 0%,#c0392b 50%,#8e1b10 100%);color:#fff;padding:0.9rem 1.5rem;border-bottom:2px solid #f39c12;position:relative;overflow:hidden}
+  .buenfin-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;text-align:center}
+  .buenfin-badge{background:#f39c12;color:#1a1a1a;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:4px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+  .buenfin-items{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;font-size:13px;font-weight:500}
+  .buenfin-pill{background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.22);padding:4px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:5px}
+  .buenfin-pill strong{color:#ffe082;font-weight:700}
+  .buenfin-cart-box{background:#fff8ee;border:1.5px solid #f39c12;border-radius:8px;padding:10px 12px;margin-bottom:1.25rem;font-size:12.5px;line-height:1.5;color:#333}
+  .buenfin-cart-title{font-weight:700;color:#b83224;font-size:12px;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+  .buenfin-cart-list{list-style:none;padding:0;margin:0}
+  .buenfin-cart-list li{margin-top:3px}
+  .buenfin-progress-bg{width:100%;height:7px;background:#ecdcc6;border-radius:4px;overflow:hidden;margin-top:7px}
+  .buenfin-progress-fill{height:100%;background:linear-gradient(90deg,#f39c12,#c0392b);border-radius:4px;transition:width .3s ease}
+
   /* Header & Sticky Bars */
   nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:110;padding:0 1.5rem}
   .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
@@ -155,7 +169,7 @@
   .remove-btn{background:none;border:none;color:#999;cursor:pointer;font-size:16px;padding:0 4px;flex-shrink:0}
   .remove-btn:hover{color:var(--red)}
 
-  .cart-summary{background:#fafafa;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .cart-summary{background:#fafafa;border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin-bottom:0.75rem;display:flex;justify-content:space-between;align-items:center;font-size:13px}
   .cart-summary strong{font-size:15px;color:#1a1a1a}
   .cart-summary small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 
@@ -228,6 +242,17 @@
   <div class="hero-tag">Directo desde Japón</div>
   <h1>Jany <span>Tokyo</span><br>Traveller</h1>
   <p>Figuras · NieR:Automata · Zenless Zone Z. · ONE PIECE · NIKKE · Cartas/TCG · UNO · CDs · Blu-Ray/DVD · Libros · Merch · Vinilos</p>
+</div>
+
+<div class="buenfin-banner">
+  <div class="buenfin-inner">
+    <span class="buenfin-badge">🏷️ EL BUEN FIN</span>
+    <div class="buenfin-items">
+      <span class="buenfin-pill">🎁 En <strong>cualquier compra</strong> recibes un <strong>Bonus Sorpresa</strong></span>
+      <span class="buenfin-pill">✈️ Desde <strong>$500 MXN</strong>: <strong>35% DESC.</strong> en envío internacional</span>
+      <span class="buenfin-pill">🔥 Desde <strong>$1,500 MXN</strong>: <strong>50% DESC.</strong> en envío internacional</span>
+    </div>
+  </div>
 </div>
 
 <div class="carousel" id="carousel">
@@ -476,7 +501,7 @@
   <div class="tooltip-box">
     <div class="icon">✈️</div>
     <h3>Envío Internacional a México</h3>
-    <p>El costo y los detalles del envío internacional se darán a conocer una vez que tu producto solicitado comience su camino hacia México. Te contactaremos directamente con toda la información.</p>
+    <p>El costo y los detalles del envío internacional se darán a conocer una vez que tu producto solicitado comience su camino hacia México.<br><br>🏷️ <strong>Promo Buen Fin:</strong><br>• En compras desde <strong>$500 MXN</strong> recibes <strong>35% de descuento</strong> en tu envío internacional.<br>• En compras desde <strong>$1,500 MXN</strong> recibes <strong>50% de descuento</strong> en tu envío internacional.<br>• Además, ¡en <strong>cualquier compra</strong> recibes un <strong>Bonus Sorpresa</strong>!</p>
     <button class="tooltip-close" onclick="document.getElementById('shipping-tooltip').classList.remove('open')">Entendido</button>
   </div>
 </div>
@@ -529,6 +554,8 @@
 <script>
 const P = [
   // BLU-RAY / DVD (conciertos + material en video de Ado)
+  {id:155,name:'Álbum Utattemita 2 de Ado [Edición Limitada] [+ Soporte Acrílico + Pegatina] + Bono extra de JanyTT',cat:'Ado',sub:'CDs',price:'$1,119',img:'https://ado-shop.com/cdn/shop/files/tyct69405.jpg?v=1793616012&width=493',tags:['ado','utattemita','utattemita 2','album','cd','limitada','soporte acrilico','pegatina','la gata bajo la lluvia','enter sandman'],desc:'CD Edición Limitada con Soporte Acrílico + Pegatina + Bono extra de JanyTT. Incluye temas como "La Gata Bajo La Lluvia", "Enter Sandman", "Unknown Mother-Goose", "Kawakiwoameku", entre otros (~10 canciones). 📦 El envío internacional inicia a finales de diciembre.',versions:[]},
+  {id:156,name:'Ado Utattemita Álbum 2 [Edición Estándar] [CD] + Bono extra de JanyTT',cat:'Ado',sub:'CDs',price:'$820',img:'https://ado-shop.com/cdn/shop/files/tyct60273.jpg?v=1793616032&width=493',tags:['ado','utattemita','utattemita 2','album','cd','estandar','la gata bajo la lluvia','enter sandman'],desc:'CD Edición Estándar + Bono extra de JanyTT. Incluye temas como "La Gata Bajo La Lluvia", "Enter Sandman", "Unknown Mother-Goose", "Kawakiwoameku", entre otros (~10 canciones). 📦 El envío internacional inicia a finales de diciembre.',versions:[]},
   {id:89,name:'Yodaka — Edición Limitada [Blu-Ray]',cat:'Ado',sub:'Blu-Ray / DVD',price:'$1,500',img:'https://i.imgur.com/qQoLdSV.jpeg',tags:['ado','yodaka','blu-ray'],desc:'Blu-Ray edición limitada.',versions:[]},
   {id:90,name:'Yodaka — Edición Estándar [Blu-Ray]',cat:'Ado',sub:'Blu-Ray / DVD',price:'$1,000',img:'https://i.imgur.com/QARhvvz.jpeg',tags:['ado','yodaka','blu-ray'],desc:'Blu-Ray edición estándar.',versions:[]},
   {id:1,name:'Hibana — Edición Limitada [Blu-Ray]',cat:'Ado',sub:'Blu-Ray / DVD',price:'$1,500',img:'https://i.imgur.com/YsmBAbp.jpeg',tags:['ado','hibana','blu-ray','concierto'],desc:'Concierto Ado. Edición limitada.',versions:['Sin bonus','Con bonus soporte de vaso','Con bonus llavero de acrílico']},
@@ -695,7 +722,7 @@ const P = [
 ];
 
 // Agrupación de productos por sección
-const cdIds=[25,26,27,28,29,30,31,32,33,34,35,36];
+const cdIds=[155,156,25,26,27,28,29,30,31,32,33,34,35,36];
 const blurayIds=[89,90,1,2,3,4,5,6,7,8,37,38,39];
 const librosIds=[9,10,11,12,13,14];
 const nierIds=[135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154];
@@ -1138,6 +1165,18 @@ function renderModalList(){
       </div>`;
   }).join('');
 
+  let shippingPromoMsg = '';
+  let progressPct = Math.min(100, Math.round((totalMin / 1500) * 100));
+  if(totalMin >= 1500){
+    shippingPromoMsg = '<li>🔥 <strong>¡50% de descuento en envío internacional desbloqueado!</strong> (Compra mayor a $1,500 MXN)</li>';
+  }else if(totalMin >= 500){
+    const falta1500 = (1500 - totalMin).toLocaleString('es-MX', {minimumFractionDigits:0, maximumFractionDigits:2});
+    shippingPromoMsg = `<li>✈️ <strong>¡35% de descuento en envío internacional desbloqueado!</strong> (Te faltan $${falta1500} MXN para subir al <strong>50% de descuento</strong>)</li>`;
+  }else{
+    const falta500 = (500 - totalMin).toLocaleString('es-MX', {minimumFractionDigits:0, maximumFractionDigits:2});
+    shippingPromoMsg = `<li>✈️ Agrega <strong>$${falta500} MXN</strong> más para obtener <strong>35% de descuento</strong> en envío internacional (o llega a $1,500 MXN para el <strong>50%</strong>).</li>`;
+  }
+
   summaryEl.innerHTML = `
     <div class="cart-summary">
       <div>
@@ -1145,6 +1184,14 @@ function renderModalList(){
         <small>*Sujeto a disponibilidad y envío internacional</small>
       </div>
       <strong>$${totalMin.toLocaleString('es-MX', {minimumFractionDigits:0, maximumFractionDigits:2})} MXN</strong>
+    </div>
+    <div class="buenfin-cart-box">
+      <div class="buenfin-cart-title">🏷️ Beneficios de El Buen Fin en tu pedido</div>
+      <ul class="buenfin-cart-list">
+        <li>🎁 <strong>¡Bonus Sorpresa incluido!</strong> (Aplica en cualquier compra)</li>
+        ${shippingPromoMsg}
+      </ul>
+      <div class="buenfin-progress-bg"><div class="buenfin-progress-fill" style="width:${progressPct}%"></div></div>
     </div>`;
 }
 
@@ -1209,7 +1256,13 @@ function sendWhatsApp(){
       const qtyTxt = item.qty > 1 ? `${item.qty}x ` : '';
       return `• ${qtyTxt}${p.name}${verTxt} (${p.price} MXN c/u)`;
     }).join('\n');
-    msg += `*Productos de mi interés:*\n${lista}\n\n*Subtotal estimado:* $${totalMin.toLocaleString('es-MX', {minimumFractionDigits:0, maximumFractionDigits:2})} MXN\n\n`;
+    let promoAplicada = '🎁 Bonus Sorpresa incluido';
+    if(totalMin >= 1500){
+      promoAplicada += ' + 🔥 50% de descuento en envío internacional (Compra >= $1,500 MXN)';
+    }else if(totalMin >= 500){
+      promoAplicada += ' + ✈️ 35% de descuento en envío internacional (Compra >= $500 MXN)';
+    }
+    msg += `*Productos de mi interés:*\n${lista}\n\n*Subtotal estimado:* $${totalMin.toLocaleString('es-MX', {minimumFractionDigits:0, maximumFractionDigits:2})} MXN\n*Promo Buen Fin:* ${promoAplicada}\n\n`;
   }
   if(notes){
     msg += `*Comentario / Consulta:*\n${notes}\n\n`;
@@ -1220,7 +1273,7 @@ function sendWhatsApp(){
 }
 
 // --- Carrusel de destacados ---
-const FEATURED_IDS=[135,151,117,119,97,108,89,91,111,1,44];
+const FEATURED_IDS=[155,156,135,151,117,119,97,108,89,91,111,1,44];
 let carouselIndex=0, carouselTimer=null, carouselSlides=[];
 let cTouchStartX=0, cTouchDeltaX=0, cIsTouching=false;
 
