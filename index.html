@@ -229,7 +229,7 @@
 <div class="hero">
   <div class="hero-tag">Directo desde Japón</div>
   <h1>Jany <span>Tokyo</span><br>Traveller</h1>
-  <p>Figuras · NieR:Automata · Zenless Zone Z. · ONE PIECE · NIKKE · Cartas/TCG · UNO · CDs · Blu-Ray/DVD · Libros · Merch · Vinilos</p>
+  <p>Figuras · NieR:Automata · Zenless Zone Z. · ONE PIECE · NIKKE · Kobayashi Maid Dragon · Cartas/TCG · UNO · CDs · Blu-Ray/DVD · Libros · Merch · Vinilos</p>
 </div>
 
 <div class="carousel" id="carousel">
@@ -257,6 +257,7 @@
       <button class="filter-btn" data-key="zzz" onclick="showCategory('zzz')">Zenless Zone Z.</button>
       <button class="filter-btn" data-key="nikke" onclick="showCategory('nikke')">NIKKE</button>
       <button class="filter-btn" data-key="onepiece" onclick="showCategory('onepiece')">ONE PIECE</button>
+      <button class="filter-btn" data-key="kobayashi" onclick="showCategory('kobayashi')">Kobayashi Maid Dragon</button>
       <button class="filter-btn" data-key="uno" onclick="showCategory('uno')">UNO</button>
       <button class="filter-btn" data-key="cartas" onclick="showCategory('cartas')">Cartas</button>
       <button class="filter-btn" data-key="cd" onclick="showCategory('cd')">CDs</button>
@@ -421,6 +422,18 @@
       <button class="row-arrow prev" onclick="scrollRow('row-vinilos',-1)">‹</button>
       <div class="row-track" id="row-vinilos"></div>
       <button class="row-arrow next" onclick="scrollRow('row-vinilos',1)">›</button>
+    </div>
+  </div>
+
+  <div class="section-row" id="sec-kobayashi">
+    <div class="section-row-header">
+      <div class="section-row-title">Kobayashi Maid Dragon</div>
+      <button class="view-all-btn" onclick="showCategory('kobayashi')">Ver todos →</button>
+    </div>
+    <div class="row-wrapper">
+      <button class="row-arrow prev" onclick="scrollRow('row-kobayashi',-1)">‹</button>
+      <div class="row-track" id="row-kobayashi"></div>
+      <button class="row-arrow next" onclick="scrollRow('row-kobayashi',1)">›</button>
     </div>
   </div>
 
@@ -650,6 +663,50 @@ const P = [
   {id:94,name:'[Bonus promocional incluido] TCG Goddess of Victory: NIKKE NIVEL ARENA Special Booster Pack 2025 SB01 BOX',cat:'NIKKE',sub:'Bandai / TCG',price:'$1,260.00',img:'https://m.media-amazon.com/images/I/51QkoAgFmaL._AC_SX679_.jpg',tags:['nikke','goddess of victory','nivel arena','sb01','special booster','tcg','cartas','bonus','box'],desc:'Caja Special Booster Pack 2025 SB01 con bonus promocional incluido. Versión japonesa.',versions:[]},
   {id:95,name:'Bandai UNION ARENA Precioso Booster Pack — Diosa de la Victoria: NIKKE [PC02BT] (Caja Pack de 10)',cat:'NIKKE',sub:'Bandai / TCG',price:'$1,848.00',img:'https://m.media-amazon.com/images/I/81Oc9dMWt0L._AC_SL1500_.jpg',tags:['nikke','goddess of victory','bandai','union arena','precious booster','pc02bt','tcg','cartas','box'],desc:'Caja con 10 sobres Precious Booster Pack UNION ARENA [PC02BT]. Edición japonesa.',versions:[]},
 
+  // GODDESS OF VICTORY: NIKKE (Figuras a escala 1/4 y 1/7, figma, Hyper Body, Nendoroid y Coleccionables)
+  {id:165,name:'Good Smile Arts Shanghai — Goddess of Victory: NIKKE Modernia (Modania)',cat:'NIKKE',sub:'Figuras',price:'$2,637.60',img:'https://m.media-amazon.com/images/I/61KfJqEk1TL._AC_SX679_.jpg',tags:['nikke','goddess of victory','good smile','modernia','modania','figura'],desc:'Figura acabada pintada de plástico de Modernia por Good Smile Arts Shanghai. Ref. Amazon JP: B0DR2BPH1Z.',versions:[]},
+  {id:166,name:'Good Smile Arts Shanghai — Goddess of Victory: NIKKE Modernia: Second Affection (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$4,318.78',img:'https://m.media-amazon.com/images/I/71LI3PkMdZL._SY500_.jpg',tags:['nikke','goddess of victory','good smile','modernia','second affection','escala 1/7','figura'],desc:'Figura acabada pintada de plástico a escala 1/7 de Modernia - Second Affection. Ref. Amazon JP: B0FJL6W2TC.',versions:[]},
+  {id:167,name:'Max Factory — Goddess of Victory: NIKKE Cinderella',cat:'NIKKE',sub:'Figuras',price:'$6,148.80',img:'https://m.media-amazon.com/images/I/51BTYzThXRL._SL500_.jpg',tags:['nikke','goddess of victory','max factory','cinderella','cenicienta','figura'],desc:'Figura acabada pintada de plástico de Cinderella por Max Factory. Ref. Amazon JP: B0FG825GPP.',versions:[]},
+  {id:168,name:'Good Smile Arts Shanghai — Goddess of Victory: NIKKE Cinderella: Princesa de Cristal (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$4,956.00',img:'https://m.media-amazon.com/images/I/51TNaV605ML._SL500_.jpg',tags:['nikke','goddess of victory','good smile','cinderella','cenicienta','princesa de cristal','glass princess','escala 1/7','figura'],desc:'Figura acabada pintada de plástico a escala 1/7 de Cenicienta - Princesa de Cristal. Ref. Amazon JP: B0FX4R34ZY.',versions:[]},
+  {id:169,name:'FREEing — Goddess of Victory: NIKKE Helm: Aquamarine (Escala 1/4)',cat:'NIKKE',sub:'Figuras',price:'$6,350.40',img:'https://m.media-amazon.com/images/I/61EijixmCwL._AC_SY741_.jpg',tags:['nikke','goddess of victory','freeing','helm','aquamarine','escala 1/4','figura'],desc:'Figura acabada pintada de plástico a escala 1/4 de Helm: Aquamarine por FREEing. Ref. Amazon JP: B0D9W2974D.',versions:[]},
+  {id:170,name:'FREEing — Goddess of Victory: NIKKE Rupee: Luxury Rabbit (Escala 1/4)',cat:'NIKKE',sub:'Figuras',price:'$5,006.40',img:'https://m.media-amazon.com/images/I/61LEERr2g7L.jpg',tags:['nikke','goddess of victory','freeing','rupee','luxury rabbit','bunny','escala 1/4','figura'],desc:'Figura acabada pintada de plástico a escala 1/4 de Rupee: Luxury Rabbit por FREEing. Ref. Amazon JP: B0DJVZ72MK.',versions:[]},
+  {id:171,name:'Max Factory — Goddess of Victory: NIKKE Volume (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$4,754.40',img:'https://m.media-amazon.com/images/I/51vD9nvbO5L._SY500_.jpg',tags:['nikke','goddess of victory','max factory','volume','escala 1/7','figura'],desc:'Figura acabada pintada de plástico a escala 1/7 de Volume por Max Factory. Ref. Amazon JP: B0D22HDLN3.',versions:[]},
+  {id:172,name:'Hobby Sakura [Deluxe Edition] — Goddess of Victory: NIKKE Dorothy (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$4,712.40',img:'https://m.media-amazon.com/images/I/41svOYSLiAL._SL500_.jpg',tags:['nikke','goddess of victory','hobby sakura','deluxe','dorothy','escala 1/7','figura'],desc:'Figura acabada pintada PVC y ABS a escala 1/7 Edición Deluxe de Dorothy por Hobby Sakura. Ref. Amazon JP: B0F6MKZLQL.',versions:[]},
+  {id:173,name:'Hobby Sakura [Edición Deluxe] — Goddess of Victory: NIKKE Scarlet: Sombra Negra - Flor Anhelante (Escala 1/4)',cat:'NIKKE',sub:'Figuras',price:'$8,870.40',img:'https://m.media-amazon.com/images/I/41oN3asWOxL._SL500_.jpg',tags:['nikke','goddess of victory','hobby sakura','deluxe','scarlet','escarlata','sombra negra','black shadow','flor anhelante','escala 1/4','figura'],desc:'Figura acabada pintada PVC y ABS a escala 1/4 Edición Deluxe de Scarlet (Escarlata): Sombra Negra - Flor Anhelante. Ref. Amazon JP: B0FKL6XGY2.',versions:[]},
+  {id:174,name:'Hobby Sakura [Deluxe Edition] — Goddess of Victory: NIKKE Cinderella (Escala 1/4)',cat:'NIKKE',sub:'Figuras',price:'$9,240.00',img:'https://m.media-amazon.com/images/I/41-kDeOPrpL._SL500_.jpg',tags:['nikke','goddess of victory','hobby sakura','deluxe','cinderella','cenicienta','escala 1/4','figura'],desc:'Figura acabada pintada PVC y ABS a escala 1/4 Edición Deluxe de Cinderella por Hobby Sakura. Ref. Amazon JP: B0DYCJKTHS.',versions:[]},
+  {id:175,name:'Max Factory figma — Goddess of Victory: NIKKE Scarlet Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$2,352.00',img:'https://m.media-amazon.com/images/I/61GYJOrpKDL._AC_SX679_.jpg',tags:['nikke','goddess of victory','max factory','figma','scarlet','escarlata','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala figma Scarlet por Max Factory. Ref. Amazon JP: B0DNJTXKCR.',versions:[]},
+  {id:176,name:'Max Factory figma — Goddess of Victory: NIKKE Soda: Twinkle Bunny Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$2,486.57',img:'https://m.media-amazon.com/images/I/41hoSq+G-uL._SL500_.jpg',tags:['nikke','goddess of victory','max factory','figma','soda','twinkle bunny','bunny','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala figma Soda: Twinkle Bunny por Max Factory. Ref. Amazon JP: B0HK4F82MR.',versions:[]},
+  {id:177,name:'Max Factory figma — Goddess of Victory: NIKKE Privaty Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$2,268.00',img:'https://m.media-amazon.com/images/I/41DY7dwPq1L.jpg',tags:['nikke','goddess of victory','max factory','figma','privaty','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala figma Privaty por Max Factory. Ref. Amazon JP: B0G7CD3TRM.',versions:[]},
+  {id:178,name:'Good Smile Arts Shanghai Hyper Body — Goddess of Victory: NIKKE Anis Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$2,654.40',img:'https://m.media-amazon.com/images/I/61TEV4cHXLL._AC_SL1225_.jpg',tags:['nikke','goddess of victory','good smile','hyper body','anis','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Hyper Body Anis por Good Smile Arts Shanghai. Ref. Amazon JP: B0F2FLVKDW.',versions:[]},
+  {id:179,name:'Good Smile Arts Shanghai Hyper Body — Goddess of Victory: NIKKE Rapi: Red Hood Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$2,940.00',img:'https://m.media-amazon.com/images/I/41bma+9hkZL._SL500_.jpg',tags:['nikke','goddess of victory','good smile','hyper body','rapi','red hood','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Hyper Body Rapi: Red Hood. Ref. Amazon JP: B0GMQYWVJR.',versions:[]},
+  {id:180,name:'Good Smile Company Nendoroid — Goddess of Victory: NIKKE Modernia Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,206.74',img:'https://m.media-amazon.com/images/I/51KcJG44zyL._SL500_.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','modernia','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Modernia por Good Smile Company. Ref. Amazon JP: B0FQBZ5JC2.',versions:[]},
+  {id:181,name:'Good Smile Arts Shanghai Nendoroid — Goddess of Victory: NIKKE Cinderella Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,481.76',img:'https://m.media-amazon.com/images/I/41V5GzReFhL._SL500_.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','cinderella','cenicienta','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Cinderella por Good Smile Arts Shanghai. Ref. Amazon JP: B0GTZ7LWWM.',versions:[]},
+  {id:182,name:'Good Smile Arts Shanghai Nendoroid — Goddess of Victory: NIKKE Red Hood Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,327.20',img:'https://m.media-amazon.com/images/I/614F9dIXKZL._AC_SY741_.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','red hood','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Red Hood por Good Smile Arts Shanghai. Ref. Amazon JP: B0FCM7PJR5.',versions:[]},
+  {id:183,name:'Good Smile Arts Shanghai Nendoroid — Goddess of Victory: NIKKE Scarlet Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,646.40',img:'https://m.media-amazon.com/images/I/41-DRKK3NYL._SL500_.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','scarlet','escarlata','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Scarlet por Good Smile Arts Shanghai. Ref. Amazon JP: B0GXZNTKDL.',versions:[]},
+  {id:184,name:'Max Factory — Goddess of Victory: NIKKE DORO Figura de Vinilo Suave (Alcancía)',cat:'NIKKE',sub:'Figuras',price:'$974.40',img:'https://m.media-amazon.com/images/I/41xLvaXzihL._SL500_.jpg',tags:['nikke','goddess of victory','max factory','doro','alcancia','vinilo','figura'],desc:'Figura acabada pintada de vinilo suave (alcancía) sin escala de DORO por Max Factory. Ref. Amazon JP: B0G19LDWJW.',versions:[]},
+
+  // GODDESS OF VICTORY: NIKKE — Figuras Parte 2 (21–40)
+  {id:185,name:'FREEing — Goddess of Victory: NIKKE Anis (Escala 1/4)',cat:'NIKKE',sub:'Figuras',price:'$7,392.00',img:'https://m.media-amazon.com/images/I/61-x0ANg9HL._AC_SY741_.jpg',tags:['nikke','goddess of victory','freeing','anis','escala 1/4','figura'],desc:'Figura acabada pintada de plástico a escala 1/4 de Anis por FREEing. Ref. Amazon JP: B0CQLTLWVQ.',versions:[]},
+  {id:186,name:'ALTER — Goddess of Victory: NIKKE Noir & Blanc Bunny X 777 Ver. (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$8,064.00',img:'https://m.media-amazon.com/images/I/41NinwZcldL._SL500_.jpg',tags:['nikke','goddess of victory','alter','noir','blanc','bunny','777','escala 1/7','figura'],desc:'Figura acabada pintada a escala 1/7 de Noir & Blanc Bunny X 777 Ver. por ALTER. Ref. Amazon JP: B0FPQGW6BG.',versions:[]},
+  {id:187,name:'Good Smile Arts Shanghai — Goddess of Victory: NIKKE Anis: Sparkling Summer (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$3,326.40',img:'https://m.media-amazon.com/images/I/41NXQZkd-TL._SL500_.jpg',tags:['nikke','goddess of victory','good smile','anis','sparkling summer','verano','escala 1/7','figura'],desc:'Figura acabada pintada de plástico a escala 1/7 de Anis: Sparkling Summer. Ref. Amazon JP: B0DK79WQ82.',versions:[]},
+  {id:188,name:'Good Smile Arts Shanghai — Goddess of Victory: NIKKE Rapi: Classic Vacation (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$2,822.40',img:'https://m.media-amazon.com/images/I/51gcJdIsilL._AC_SY879_.jpg',tags:['nikke','goddess of victory','good smile','rapi','classic vacation','verano','escala 1/7','figura'],desc:'Figura acabada pintada de plástico a escala 1/7 de Rapi: Classic Vacation. Ref. Amazon JP: B0D7ZX3DW1.',versions:[]},
+  {id:189,name:'Good Smile Arts Shanghai — Goddess of Victory: NIKKE Blanc: White Rabbit (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$4,233.60',img:'https://m.media-amazon.com/images/I/61JE+2lynML._AC_SY741_.jpg',tags:['nikke','goddess of victory','good smile','blanc','white rabbit','bunny','escala 1/7','figura'],desc:'Figura acabada pintada de plástico a escala 1/7 de Blanc: White Rabbit. Ref. Amazon JP: B0DYJSQVD7.',versions:[]},
+  {id:190,name:'Good Smile Arts Shanghai — Goddess of Victory: NIKKE Noir: Black Rabbit (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$4,233.60',img:'https://m.media-amazon.com/images/I/61buopwQ+aL._AC_SL1075_.jpg',tags:['nikke','goddess of victory','good smile','noir','black rabbit','bunny','escala 1/7','figura'],desc:'Figura acabada pintada de plástico a escala 1/7 de Noir: Black Rabbit. Ref. Amazon JP: B0DVYZDPG8.',versions:[]},
+  {id:191,name:'Hobby Sakura — Goddess of Victory: NIKKE Elegg: Boom and Shock (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$4,435.20',img:'https://m.media-amazon.com/images/I/31TV2iiVyDL._SL500_.jpg',tags:['nikke','goddess of victory','hobby sakura','elegg','boom and shock','escala 1/7','figura'],desc:'Figura acabada pintada PVC y ABS a escala 1/7 de Elegg: Boom and Shock por Hobby Sakura. Ref. Amazon JP: B0GC4C93KC.',versions:[]},
+  {id:192,name:'APEX — Goddess of Victory: NIKKE Rosanna: Chic Ocean (Escala 1/7)',cat:'NIKKE',sub:'Figuras',price:'$3,057.60',img:'https://m.media-amazon.com/images/I/31TS+cDlzJL._SL500_.jpg',tags:['nikke','goddess of victory','apex','rosanna','chic ocean','escala 1/7','figura'],desc:'Figura acabada pintada PVC y ABS a escala 1/7 de Rosanna: Chic Ocean por APEX. Ref. Amazon JP: B0FYC97LD7.',versions:[]},
+  {id:193,name:'Good Smile Arts Shanghai Hyper Body — Goddess of Victory: NIKKE Modernia Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$2,654.40',img:'https://m.media-amazon.com/images/I/613pELTKpbL._AC_SS600_.jpg',tags:['nikke','goddess of victory','good smile','hyper body','modernia','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Hyper Body Modernia. Ref. Amazon JP: B0CT8HTCBD.',versions:[]},
+  {id:194,name:'Max Factory figma — Goddess of Victory: NIKKE Alice Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,947.79',img:'https://m.media-amazon.com/images/I/51LtiQTqOAL._AC_SL400_.jpg',tags:['nikke','goddess of victory','max factory','figma','alice','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala figma Alice por Max Factory. Ref. Amazon JP: B0D2HKQTG4.',versions:[]},
+  {id:195,name:'AmiAmi × Snail Shell — Goddess of Victory: NIKKE Modernia: First Affection (Escala 1/12)',cat:'NIKKE',sub:'Figuras',price:'$1,663.20',img:'https://m.media-amazon.com/images/I/51HugBtWt5L._AC_SL1200_.jpg',tags:['nikke','goddess of victory','amiami','snail shell','modernia','first affection','escala 1/12','articulada','figura'],desc:'Figura de acción acabada pintada a escala 1/12 de Modernia: First Affection por AmiAmi × Snail Shell. Ref. Amazon JP: B0DNYRFKYV.',versions:[]},
+  {id:196,name:'Good Smile Company Nendoroid — Goddess of Victory: NIKKE Rapi Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,176.00',img:'https://m.media-amazon.com/images/I/61lT7Kwq-KL._AC_SS600_.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','rapi','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Rapi por Good Smile Company. Ref. Amazon JP: B0CLV2K892.',versions:[]},
+  {id:197,name:'Good Smile Company Nendoroid — Goddess of Victory: NIKKE Anis Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$988.01',img:'https://m.media-amazon.com/images/I/61uCyUCqgVL._AC_SY741_.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','anis','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Anis por Good Smile Company. Ref. Amazon JP: B0CV3MJ7T3.',versions:[]},
+  {id:198,name:'Good Smile Company Nendoroid — Goddess of Victory: NIKKE Marian Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,226.40',img:'https://m.media-amazon.com/images/I/61sF2VfgeuL.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','marian','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Marian por Good Smile Company. Ref. Amazon JP: B0DSBRLTC9.',versions:[]},
+  {id:199,name:'Good Smile Company Nendoroid — Goddess of Victory: NIKKE Dorothy Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,226.40',img:'https://m.media-amazon.com/images/I/61gOSOWrAnL._AC_SS600_.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','dorothy','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Dorothy por Good Smile Company. Ref. Amazon JP: B0DYNZ24Z7.',versions:[]},
+  {id:200,name:'Good Smile Company Nendoroid — Goddess of Victory: NIKKE Viper Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$1,226.40',img:'https://m.media-amazon.com/images/I/61r3PWqPWJL._AC_SL1000_.jpg',tags:['nikke','goddess of victory','good smile','nendoroid','viper','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala Nendoroid Viper por Good Smile Company. Ref. Amazon JP: B0F5B4Z93Y.',versions:[]},
+  {id:201,name:'AmiAmi × Snail Shell — Goddess of Victory: NIKKE DORO Figura de Acción con Imán (Aprox. 80mm)',cat:'NIKKE',sub:'Figuras',price:'$702.24',img:'https://m.media-amazon.com/images/I/31NrPXPKWfL._SL500_.jpg',tags:['nikke','goddess of victory','amiami','snail shell','doro','iman','articulada','figura'],desc:'Figura de acción acabada pintada PVC/ABS/POM con imán sin escala (aprox. 80mm) de DORO. Ref. Amazon JP: B0FHGT9PNK.',versions:[]},
+  {id:202,name:'FuRyu Noodle Stopper — Goddess of Victory: NIKKE Dorothy: Nostalgia (Aprox. 15cm)',cat:'NIKKE',sub:'Figuras',price:'$399.84',img:'https://m.media-amazon.com/images/I/71QgcIAnj0L._AC_SX569_.jpg',tags:['nikke','goddess of victory','furyu','noodle stopper','dorothy','nostalgia','figura'],desc:'Figura Noodle Stopper acabada pintada de Dorothy: Nostalgia (aprox. 15cm) por FuRyu. Ref. Amazon JP: B0DTJJMJDV.',versions:[]},
+  {id:203,name:'Good Smile Arts Shanghai HELLO! GOOD SMILE — Goddess of Victory: NIKKE Alice Figura Articulada',cat:'NIKKE',sub:'Figuras',price:'$336.00',img:'https://m.media-amazon.com/images/I/51XS1aYYGsL._AC_SL1000_.jpg',tags:['nikke','goddess of victory','good smile','hello good smile','alice','articulada','figura'],desc:'Figura articulada pintada de plástico sin escala HELLO! GOOD SMILE Alice. Ref. Amazon JP: B0FL2BN7M4.',versions:[]},
+  {id:204,name:'Good Smile Arts Shanghai — Goddess of Victory: NIKKE DORO Cinderella (Aprox. 50mm)',cat:'NIKKE',sub:'Figuras',price:'$252.00',img:'https://m.media-amazon.com/images/I/51WqAmhTKdL._AC_SS600_.jpg',tags:['nikke','goddess of victory','good smile','doro','cinderella','cenicienta','figura'],desc:'Figura acabada pintada de plástico sin escala (aprox. 50mm) de DORO Cinderella. Ref. Amazon JP: B0F3CV2PQN.',versions:[]},
+
 
   // ONE PIECE (Figuras, LEGO, Coleccionables y Juego de Cartas)
   {id:96,name:'Banpresto Ichiban Kuji One Piece Recuerdos 2 — Premio B Figura Edward Newgate',cat:'ONE PIECE',sub:'Figuras',price:'$1,508.64',img:'https://m.media-amazon.com/images/I/61MmgfVyBFL._AC_.jpg',tags:['one piece','banpresto','ichiban kuji','edward newgate','barbablanca','whitebeard','figura'],desc:'Figura colorida de Edward Newgate (Premio B, 1 tipo en total). Ref. Amazon JP: B01I1HMITE.',versions:[]},
@@ -696,18 +753,30 @@ const P = [
   {id:132,name:'Good Smile Arts Shanghai Nendoroid — Zenless Zone Zero Hugo Vlado Figura Articulada',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,164.24',img:'https://m.media-amazon.com/images/I/514E5p3MCvL._AC_SL1000_.jpg',tags:['zenless zone zero','zzz','nendoroid','hugo vlado','hugo vlad','good smile','figura'],desc:'Figura articulada Nendoroid oficial de Hugo Vlado por Good Smile Arts Shanghai.',versions:[]},
   {id:133,name:'Good Smile Arts Shanghai Nendoroid — Zenless Zone Zero Aria Figura Articulada (100mm)',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,260.00',img:'https://m.media-amazon.com/images/I/51op31zAJKL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/51op31zAJKL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/61D3Zv5tJrL._AC_SL1125_.jpg','https://m.media-amazon.com/images/I/61-zfh5aJEL._AC_SL1125_.jpg','https://m.media-amazon.com/images/I/61MAE5O7DYL._AC_SL1125_.jpg'],tags:['zenless zone zero','zzz','nendoroid','aria','good smile','figura'],desc:'Figura articulada Nendoroid de Aria con soporte dedicado (aprox. 100mm de altura total).',versions:[]},
   {id:134,name:'Good Smile Arts Shanghai Nendoroid — Zenless Zone Zero Seth Lowell Figura Articulada',cat:'Zenless Zone Z.',sub:'Figuras',price:'$1,176.00',img:'https://m.media-amazon.com/images/I/61N76+kOE8L._AC_SL1000_.jpg',tags:['zenless zone zero','zzz','nendoroid','seth lowell','good smile','figura'],desc:'Figura articulada Nendoroid oficial de Seth Lowell por Good Smile Arts Shanghai.',versions:[]},
+
+
+  // KOBAYASHI MAID DRAGON (Figuras a escala, POP UP PARADE, Coleccionables y Libro de Arte)
+  {id:157,name:'Good Smile Company POP UP PARADE BEACH QUEENS — Kobayashi Maid Dragon Tohru (Aprox. 230mm)',cat:'Kobayashi Maid Dragon',sub:'Figuras',price:'$1,382.64',img:'https://m.media-amazon.com/images/I/51d4ILh9OOL._AC_SL1367_.jpg',tags:['kobayashi','kobayashi maid dragon','maid dragon','good smile','pop up parade','beach queens','tohru','thor','alto','figura'],desc:'Figura prepintada sin escala POP UP PARADE BEACH QUEENS (Tohru) de Good Smile Company. Incluye base dedicada. Altura total aprox. 230mm.',versions:[]},
+  {id:158,name:'Good Smile Company POP UP PARADE BEACH QUEENS L — Kobayashi Maid Dragon Kanna (Aprox. 170mm)',cat:'Kobayashi Maid Dragon',sub:'Figuras',price:'$1,382.64',img:'https://m.media-amazon.com/images/I/51RGI34sBZL._AC_SL1000_.jpg',tags:['kobayashi','kobayashi maid dragon','maid dragon','good smile','pop up parade','beach queens','kanna','planer','tamano l','figura'],desc:'Figura prepintada sin escala POP UP PARADE BEACH QUEENS tamaño L (Kanna) de Good Smile Company. Incluye base dedicada. Altura total aprox. 170mm.',versions:[]},
+  {id:159,name:'Kobayashi Maid Dragon — Figura Sentada Kanna (17cm) [Importación Paralela]',cat:'Kobayashi Maid Dragon',sub:'Figuras',price:'$571.03',img:'https://m.media-amazon.com/images/I/51RJ2q3e36L._AC_.jpg',tags:['kobayashi','kobayashi maid dragon','maid dragon','kanna','sentada','17cm','importacion paralela','figura'],desc:'Figura pintada de PVC y ABS de Kanna sentada (aprox. 17cm). Producto de importación paralela.',versions:[]},
+  {id:160,name:'Good Smile Arts Shanghai — Kobayashi Maid Dragon Kanna Holiday Ver. (Escala 1/7)',cat:'Kobayashi Maid Dragon',sub:'Figuras',price:'$2,629.20',img:'https://m.media-amazon.com/images/I/61enxIfME+L._AC_SL1000_.jpg',tags:['kobayashi','kobayashi maid dragon','maid dragon','good smile','kanna','holiday','escala 1/7','figura'],desc:'Figura terminada pintada de plástico a escala 1/7 de Kanna Holiday Ver. por Good Smile Arts Shanghai.',versions:[]},
+  {id:161,name:'PROOF — Kobayashi Maid Dragon Kanna Versión Relajación (Escala 1/7)',cat:'Kobayashi Maid Dragon',sub:'Figuras',price:'$3,326.40',img:'https://m.media-amazon.com/images/I/71ei4Sc7sQL._AC_SL1500_.jpg',tags:['kobayashi','kobayashi maid dragon','maid dragon','proof','prueba','kanna','relajacion','escala 1/7','figura'],desc:'Figura prepintada a escala 1/7 de Kanna (Versión de relajación) en PVC sin ftalatos y ABS por PROOF.',versions:[]},
+  {id:162,name:'Union Creative — Kobayashi Maid Dragon S Tohru (Aprox. 280mm)',cat:'Kobayashi Maid Dragon',sub:'Figuras',price:'$5,029.42',img:'https://m.media-amazon.com/images/I/61QygP2w1fL._AC_SL1500_.jpg',tags:['kobayashi','kobayashi maid dragon','maid dragon','union creative','tohru','thor','280mm','figura'],desc:'Figura prepintada de PVC y ABS de Tohru (Kobayashi-san’s Maid Dragon S) por Union Creative. Altura aprox. 280mm.',versions:[]},
+  {id:163,name:'FREEing — Kobayashi Maid Dragon Tohru Bunny Ver. (Escala 1/4)',cat:'Kobayashi Maid Dragon',sub:'Figuras',price:'$6,367.20',img:'https://m.media-amazon.com/images/I/614snpaSfpL._AC_SL1000_.jpg',imgs:['https://m.media-amazon.com/images/I/614snpaSfpL._AC_SL1000_.jpg','https://m.media-amazon.com/images/I/51biUwu49OL._AC_.jpg','https://m.media-amazon.com/images/I/51N13ks1NDL._AC_.jpg'],tags:['kobayashi','kobayashi maid dragon','maid dragon','freeing','liberando','tohru','thor','bunny','escala 1/4','figura'],desc:'Figura de colección a escala 1/4 de Tohru Bunny Ver. por FREEing.',versions:[]},
+  {id:164,name:'Libro de Arte Kobayashi Maid Dragon — MAIDRACOLLECTION',cat:'Kobayashi Maid Dragon',sub:'Libros / Novelas',price:'$719.00',img:'https://m.media-amazon.com/images/I/71jtHIn1atL._SL1500_.jpg',imgs:['https://m.media-amazon.com/images/I/71jtHIn1atL._SL1500_.jpg','https://m.media-amazon.com/images/I/71DI2l5XErL._SL1500_.jpg'],tags:['kobayashi','kobayashi maid dragon','maid dragon','libro','artbook','libro de arte','maidracollection','stock','fedex'],desc:'Libro de arte oficial MAIDRACOLLECTION de Kobayashi Maid Dragon. Producto en stock con entrega inmediata en México.',fixedPrice:true,noShipping:true,shippingLabel:'✅ Envío gratis por FedEx en México',versions:[]},
 ];
 
 // Agrupación de productos por sección
 const cdIds=[155,156,25,26,27,28,29,30,31,32,33,34,35,36];
 const blurayIds=[89,90,1,2,3,4,5,6,7,8,37,38,39];
-const librosIds=[9,10,11,12,13,14];
+const librosIds=[9,10,11,12,13,14,164];
+const kobayashiIds=[157,158,159,160,161,162,163,164];
 const nierIds=[135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154];
 const zzzIds=[117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134];
-const figurasIds=[15,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,117,118,119,120,121,122,123,124,125,126,127,130,131,132,133,134,96,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74];
+const figurasIds=[15,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,117,118,119,120,121,122,123,124,125,126,127,130,131,132,133,134,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,96,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,157,158,159,160,161,162,163];
 const merchIds=[16,17,18,19,20,21,22,23,24,128,129,97,99,100,101];
 const vinilosIds=[40];
-const nikkeIds=[91,92,93,94,95];
+const nikkeIds=[165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,91,92,93,94,95];
 const onepieceIds=[96,97,98,99,100,101,102,103,104,105,106,107,108,109,110];
 const unoIds=[102,111,112,113,114,115,116];
 const cartasIds=[98,103,104,105,106,107,108,109,110,91,92,93,94,95,102,111,112,113,114,115,116];
@@ -724,9 +793,10 @@ const CATEGORY_DEFS = {
   proximamente:{title:'Próximamente', ids:[], emptyMsg:'Muy pronto encontrarás más artículos disponibles en el catálogo.'},
   ado:{title:'Ado', filterFn:p=>p.cat==='Ado', groupBy:'sub'},
   umamusume:{title:'Uma Musume', filterFn:p=>p.cat==='Uma Musume'},
+  kobayashi:{title:'Kobayashi Maid Dragon', ids:kobayashiIds, groupBy:'kobayashi_sub'},
   nier:{title:'NieR:Automata', ids:nierIds},
   zzz:{title:'Zenless Zone Zero', ids:zzzIds, groupBy:'zzz_sub'},
-  nikke:{title:'Goddess of Victory: NIKKE', filterFn:p=>p.cat==='NIKKE'},
+  nikke:{title:'Goddess of Victory: NIKKE', ids:nikkeIds, groupBy:'nikke_sub'},
   onepiece:{title:'ONE PIECE', ids:onepieceIds, groupBy:'onepiece_sub'},
   uno:{title:'Colección UNO', ids:unoIds},
   cartas:{title:'Cartas y Juegos de Cartas (TCG / UNO)', ids:cartasIds, groupBy:'cartas_cat'},
@@ -827,8 +897,8 @@ function cardHTML(p){
               ${p.versions.map((v,idx)=>`<span class="ver-tag ${curVer===v?'active':''}" onclick="selectVersion(${p.id},${idx},event)">${v}</span>`).join('')}
             </div>`:''}
           <div class="card-desc">${p.desc}</div>
-          <span class="price-note" onclick="document.getElementById('price-tooltip').classList.add('open')">Precio aproximado</span><br>
-          ${p.noShipping?'<span class="shipping-included">✅ Envío internacional incluido</span>':`<span class="shipping-badge" onclick="document.getElementById('shipping-tooltip').classList.add('open')">✈️ + Envío internacional</span>`}
+          ${p.fixedPrice?'<span class="price-note" style="color:#27ae60;background:#eafaf1;border-color:#a9dfbf;cursor:default">📦 En stock · Precio definitivo</span>':'<span class="price-note" onclick="document.getElementById(\'price-tooltip\').classList.add(\'open\')">Precio aproximado</span>'}<br>
+          ${p.shippingLabel?`<span class="shipping-included">${p.shippingLabel}</span>`:(p.noShipping?'<span class="shipping-included">✅ Envío internacional incluido</span>':`<span class="shipping-badge" onclick="document.getElementById('shipping-tooltip').classList.add('open')">✈️ + Envío internacional</span>`)}
         </div>
         <div class="card-footer">
           <div class="price">${p.price} <span>MXN</span></div>
@@ -847,6 +917,7 @@ function renderEmptyRow(containerId, message){
   document.getElementById(containerId).innerHTML=`<div class="empty-row"><div class="icon">🕐</div>${message}</div>`;
 }
 function buildSections(){
+  renderRow('row-kobayashi', kobayashiIds);
   renderRow('row-nier', nierIds);
   renderRow('row-zzz', zzzIds);
   renderRow('row-onepiece', onepieceIds);
@@ -909,13 +980,39 @@ function renderCategoryView(){
     return;
   }
   if(def.groupBy==='franchise'){
-    const order=['Zenless Zone Z.','Ado','ONE PIECE','Uma Musume','NieR:Automata'];
+    const order=['Zenless Zone Z.','Ado','ONE PIECE','Uma Musume','NieR:Automata','NIKKE','Kobayashi Maid Dragon'];
     let html='';
     let first=true;
     order.forEach(label=>{
       const group=items.filter(p=>p.cat===label);
       if(!group.length)return;
       html+=`<div class="cat-subgroup-title${first?' first':''}">${label} (${group.length})</div><div class="grid">${sortItems(group, currentSortOrder).map(p=>cardHTML(p)).join('')}</div>`;
+      first=false;
+    });
+    container.innerHTML=html;
+  }else if(def.groupBy==='kobayashi_sub'){
+    const order=[
+      {label:'Figuras a Escala, POP UP PARADE y Coleccionables', fn:p=>p.sub==='Figuras'},
+      {label:'Libros de Arte (En stock)', fn:p=>p.sub==='Libros / Novelas'}
+    ];
+    let html='', first=true;
+    order.forEach(g=>{
+      const group=items.filter(g.fn);
+      if(!group.length)return;
+      html+=`<div class="cat-subgroup-title${first?' first':''}">${g.label} (${group.length})</div><div class="grid">${sortItems(group, currentSortOrder).map(p=>cardHTML(p)).join('')}</div>`;
+      first=false;
+    });
+    container.innerHTML=html;
+  }else if(def.groupBy==='nikke_sub'){
+    const order=[
+      {label:'Figuras a Escala, figma, Hyper Body y Nendoroid', fn:p=>p.sub==='Figuras'},
+      {label:'Cartas y Booster Packs (Bandai / TCG)', fn:p=>p.sub==='Bandai / TCG'}
+    ];
+    let html='', first=true;
+    order.forEach(g=>{
+      const group=items.filter(g.fn);
+      if(!group.length)return;
+      html+=`<div class="cat-subgroup-title${first?' first':''}">${g.label} (${group.length})</div><div class="grid">${sortItems(group, currentSortOrder).map(p=>cardHTML(p)).join('')}</div>`;
       first=false;
     });
     container.innerHTML=html;
@@ -949,7 +1046,7 @@ function renderCategoryView(){
   }else if(def.groupBy==='cartas_cat'){
     const order=[
       {label:'ONE PIECE Card Game y Protectores', fn:p=>p.cat==='ONE PIECE' && p.id!==102},
-      {label:'Goddess of Victory: NIKKE (Bandai / TCG)', fn:p=>p.cat==='NIKKE'},
+      {label:'Goddess of Victory: NIKKE (Bandai / TCG)', fn:p=>p.cat==='NIKKE' && p.sub==='Bandai / TCG'},
       {label:'Colección Juegos de Cartas UNO (ENSKY / Mattel)', fn:p=>p.cat==='UNO' || p.id===102}
     ];
     let html='', first=true;
